@@ -1,0 +1,12 @@
+{
+    "dishes" : [
+        { "id": 1, "nom": "Salade marocaine", "categorie": "entrees", "prix": 25, "disponible": true, "image": ""},
+        { "id": 2, "nom": "Tajine poulet", "categorie": "plats", "prix": 60, "disponible": true, "image": ""},
+        { "id": 3, "nom": "The a la menthe", "categorie": "boissons", "prix": 10, "disponible": true, "image": ""}
+    ],
+    "table" : [
+        { "id": 1, "numero": 1, "places": 4, "etat": "libre"},
+        { "id": 2, "numero": 2, "places": 2, "etat": "libre"}
+    ],
+    "orders": []
+}
