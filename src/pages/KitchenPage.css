@@ -1,0 +1,42 @@
+.kitchen-page {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 32px 28px;
+  text-align: left;
+}
+
+.kitchen-page-header {
+  max-width: 920px;
+  margin: 0 auto;
+}
+
+.kitchen-page-eyebrow {
+  margin: 0 0 6px;
+  color: #e64f37;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.kitchen-page-header h1 {
+  margin: 0;
+  font-size: 38px;
+  letter-spacing: -0.8px;
+}
+
+.kitchen-page-description {
+  margin-top: 8px;
+  color: var(--text);
+  font-size: 15px;
+}
+
+@media (max-width: 520px) {
+  .kitchen-page {
+    padding: 24px 16px;
+  }
+
+  .kitchen-page-header h1 {
+    font-size: 32px;
+  }
+}
