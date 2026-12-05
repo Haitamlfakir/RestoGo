@@ -1,0 +1,137 @@
+import { useEffect, useMemo, useReducer, useState } from "react";
+import { useDispatch } from "react-redux";
+import api from "../../api/axios";
+import { addOrder } from "./orderSlice";
+import OrderLine from "./OrderLine";
+
+// lines = dishes of the order being built
+function linesReducer(lines, action) {
+    if (action.type === "add") {
+        const exists = lines.find((l) => l.dishId === action.dishId);
+        if (exists) {
+            return lines.map((l) => (l.dishId === action.dishId ? {...l, qte: l.qte + 1 } : 1)) 
+        }
+        return [...lines, { dishId: action.dishId, qte: 1, remarque: ""}];
+    }
+    if (action.type === "increase") {
+        return lines.map((l) => (l.dishId === action.dishId ? {...l, qte: l.qte + 1} : 1))
+    }
+    if (action.type === "decrease") {
+        return lines.map((l) => (l.dishId === action.dishId && l.qte > 1 ? {...l, qte: l.qte - 1} : 1))
+    }
+    if (action.type === "remark") {
+        return lines.map((l) => (l.dishId === action.dishId ? {...l, remarque: action.remarque} : 1))
+    }
+    if (action.type === "remove") {
+        return lines.filter((l) => l.dishId !== action.dishId)
+    }
+    if (action.type === "reset") {
+        return []
+    }
+    return lines
+}
+
+function OrderBuilder() {
+    const dispatch = useDispatch();
+    const [lines, dispatchLine] = useReducer(linesReducer, []);
+    const [dishes, setDishes] = useState([]);
+    const [tables, setTables] = useState([]);
+    const [tableId, setTableId] = useState("");
+    const [message, setMessage] = useState("");
+
+    async function loadData() {
+        try {
+            const dishesResponse = await api.get("/dishes");
+            const tablesResponse = await api.get("/tables");
+            setDishes(dishesResponse.data);
+            setTables(tablesResponse.data);
+        } catch (error) {
+            setMessage("Network error: " + error.message )
+        }
+    }
+
+    useEffect(() => {
+        loadData();
+    }, []);
+
+    const total = useMemo(() => {
+        let sum = 0;
+        for (const line of lines) {
+            const dish = dishes.find((d) => d.id === line.dishId);
+            sum = sum + dish.prix * line.qte;
+        }
+        return sum;
+    }, [lines, dishes])
+
+    async function handleSubmit() {
+        if (tableId === "" ) {
+            setMessage("Please choose a table");
+            return;
+        }
+        if (lines.lenght === 0) {
+            setMessage("Please add at least one dish");
+            return;
+        }
+
+        const order = {
+            tableId: Number(tableId),
+            lignes: lines,
+            statut: "en cours",
+            total: total,
+            date: new Date().toISOString().slice(0, 10)
+        };
+
+        try {
+            await dispatch(addOrder(order)).unwrap();
+            await api.patch("/tables/" + tableId, {etat: "occupee"});
+            dispatchLine({type: "reset"});
+            setTableId("");
+            setMessage('Order Saved');
+            loadData();
+        } catch {
+            setMessage("Error: " + error.message)
+        }
+    }
+
+    return (
+        <div>
+            <h2>New Order</h2>
+
+            <select value={tableId} onChange={(e) => setTableId(e.target.value)}>
+                <option value="">Choose a table</option>
+                {tables
+                    .filter((t) => t.etat === "libre")
+                    .map((t) => (
+                        <option key={t.id} value={t.id}>Table {t.numero}</option>
+                    ))
+                }
+            </select>
+
+            <h3>Menu</h3>
+            {dishes
+                .filter((d) => d.disponible)
+                .map((d) => (
+                    <button key={d.id} onClick={() => dispatchLine({type: "add", dishId: d.id})}>
+                        {d.nom} ({d.prix} DH)
+                    </button>
+                ))
+            }
+
+            <h3>Order</h3>
+            {lines.map((line) => (
+                <OrderLine 
+                    key={line.dishId}
+                    line={line}
+                    dish={dishes.find((d) => d.id === line.dishId)}
+                    dispatchLine={dispatchLine}
+                />
+            ))}
+
+            <p>Total: {total} DH</p>
+            <button onClick={handleSubmit}>Save Order</button>
+            {message && <p>{message}</p>}
+        </div>
+    )
+}
+
+export default OrderBuilder

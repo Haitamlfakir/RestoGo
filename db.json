@@ -25,12 +25,12 @@
       "image": ""
     }
   ],
-  "table": [
+  "tables": [
     {
       "id": 1,
       "numero": 1,
       "places": 4,
-      "etat": "libre"
+      "etat": "occupee"
     },
     {
       "id": 2,
@@ -39,5 +39,20 @@
       "etat": "libre"
     }
   ],
-  "orders": []
+  "orders": [
+    {
+      "tableId": 1,
+      "lignes": [
+        {
+          "dishId": 2,
+          "qte": 1,
+          "remarque": ""
+        }
+      ],
+      "statut": "en cours",
+      "total": 60,
+      "date": "2026-12-05",
+      "id": 1
+    }
+  ]
 }
