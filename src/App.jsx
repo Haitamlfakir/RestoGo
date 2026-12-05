@@ -1,38 +1,23 @@
-import { useEffect, useState } from "react";
-import { useDispatch, useSelector } from "react-redux"
-import { addOrder, deleteOrder, fetchOrders } from "./features/orders/orderSlice";
+import { Link, Route, Routes } from "react-router-dom";
+import OrdersPage from "./pages/OrdersPage";
 import OrderBuilder from "./features/orders/OrderBuilder";
-import BillModal from "./components/BillModal";
+import OrderDetailPage from "./pages/OrderDetailPage";
+import NotFoundPage from "./pages/NotFoundPage";
 
 function App() {
-  const dispatch = useDispatch();
-  const orders = useSelector((state) => state.orders.list);
-  const [selected, setSelected] = useState(null);
-
-  useEffect(function () {
-    dispatch(fetchOrders());
-  }, [dispatch])
-
-  function handleAdd() {
-    dispatch(addOrder({ tableId: 1, lignes: [], statut: "en cours", total: 0, date: "2026-12-05"}));
-  }
-
   return (
     <div>
-      <OrderBuilder />
+      <nav>
+        <Link to={"/orders"}>Orders</Link> | <Link to={"/orders/new"}>New Order</Link>
+      </nav>
 
-      <h2>Open orders</h2>
-      {orders
-        .filter((o) => o.statut !== "cloturee")
-        .map((o) => (
-          <p key={o.id}>
-            Order {o.id} - Table {o.tableId} - {o.total} DH
-            <button onClick={() => setSelected(o)}>Bill</button>
-          </p>
-        ))
-      }
-
-      {selected && <BillModal order={selected} onClose={() => setSelected(null)} />}
+      <Routes>
+        <Route path="/" element={<OrdersPage />} />
+        <Route path="/orders" element={<OrdersPage />} />
+        <Route path="/orders/new" element={<OrderBuilder />} />
+        <Route path="/orders/:id" element={<OrderDetailPage />} />
+        <Route path="*" element={<NotFoundPage />} />
+      </Routes>
     </div>
   )
 }

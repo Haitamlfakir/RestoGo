@@ -53,6 +53,20 @@
       "total": 60,
       "date": "2026-12-05",
       "id": 1
+    },
+    {
+      "tableId": 1,
+      "lignes": [
+        {
+          "dishId": 2,
+          "qte": 1,
+          "remarque": "never djaj"
+        }
+      ],
+      "statut": "cloturee",
+      "total": 60,
+      "date": "2026-12-05",
+      "id": 2
     }
   ]
 }
