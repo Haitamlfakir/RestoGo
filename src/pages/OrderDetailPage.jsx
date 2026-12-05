@@ -29,7 +29,10 @@ function OrderDetailPage() {
             <p>Total: {order.total}</p>
 
             {order.statut !== "cloturee" && (
-                <button onClick={() => setShowBill(true)}>Bill</button>
+                <>
+                    <button onClick={() => navigate("/orders/" + order.id + "/edit")}>Edit</button>
+                    <button onClick={() => setShowBill(true)}>Bill</button>
+                </>
             )}
             <button onClick={() => navigate("/orders")}>Back to orders</button>
 

@@ -14,7 +14,8 @@ function App() {
       <Routes>
         <Route path="/" element={<OrdersPage />} />
         <Route path="/orders" element={<OrdersPage />} />
-        <Route path="/orders/new" element={<OrderBuilder />} />
+        <Route path="/orders/new" element={<OrderBuilder key="new" />} />
+        <Route path="/orders/:id/edit" element={<OrderBuilder key="edit" />} />
         <Route path="/orders/:id" element={<OrderDetailPage />} />
         <Route path="*" element={<NotFoundPage />} />
       </Routes>

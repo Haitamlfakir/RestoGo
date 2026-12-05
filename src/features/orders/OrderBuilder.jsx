@@ -1,11 +1,15 @@
 import { useEffect, useMemo, useReducer, useState } from "react";
 import { useDispatch } from "react-redux";
 import api from "../../api/axios";
-import { addOrder } from "./orderSlice";
+import { addOrder, updateOrder } from "./orderSlice";
 import OrderLine from "./OrderLine";
+import { useNavigate, useParams } from "react-router-dom";
 
 // lines = dishes of the order being built
 function linesReducer(lines, action) {
+    if (action.type === "load") {
+        return action.lines
+    }
     if (action.type === "add") {
         const exists = lines.find((l) => l.dishId === action.dishId);
         if (exists) {
@@ -32,6 +36,8 @@ function linesReducer(lines, action) {
 }
 
 function OrderBuilder() {
+    const {id} = useParams(); // exists only on /orders/:id/edit
+    const navigate = useNavigate();
     const dispatch = useDispatch();
     const [lines, dispatchLine] = useReducer(linesReducer, []);
     const [dishes, setDishes] = useState([]);
@@ -45,6 +51,12 @@ function OrderBuilder() {
             const tablesResponse = await api.get("/tables");
             setDishes(dishesResponse.data);
             setTables(tablesResponse.data);
+
+            if (id) {
+                const orderResponse = await api.get("/orders/" + id);
+                dispatchLine({ type: "load", lines: orderResponse.data.lignes });
+                setTableId(orderResponse.data.tableId);
+            }
         } catch (error) {
             setMessage("Network error: " + error.message )
         }
@@ -52,7 +64,7 @@ function OrderBuilder() {
 
     useEffect(() => {
         loadData();
-    }, []);
+    }, [id]);
 
     const total = useMemo(() => {
         let sum = 0;
@@ -73,21 +85,22 @@ function OrderBuilder() {
             return;
         }
 
-        const order = {
-            tableId: Number(tableId),
-            lignes: lines,
-            statut: "en cours",
-            total: total,
-            date: new Date().toISOString().slice(0, 10)
-        };
-
         try {
-            await dispatch(addOrder(order)).unwrap();
-            await api.patch("/tables/" + tableId, {etat: "occupee"});
-            dispatchLine({type: "reset"});
-            setTableId("");
-            setMessage('Order Saved');
-            loadData();
+            if (id) {
+                await dispatch(updateOrder({ id: Number(id), lignes: lines, total: total})).unwrap();
+                navigate("/orders/" + id)
+            } else {
+                const order = {
+                    tableId: Number(tableId),
+                    lignes: lines,
+                    statut: "en cours",
+                    total: total,
+                    date: new Date().toISOString().slice(0, 10)
+                }
+                await dispatch(addOrder(order)).unwrap();
+                await api.patch("/tables/" + tableId, {etat: "occupee"});
+                navigate("/orders");
+            }
         } catch {
             setMessage("Error: " + error.message)
         }
@@ -95,17 +108,19 @@ function OrderBuilder() {
 
     return (
         <div>
-            <h2>New Order</h2>
+            <h2>{id ? "Edit orer" + id : "New order"}</h2>
 
-            <select value={tableId} onChange={(e) => setTableId(e.target.value)}>
-                <option value="">Choose a table</option>
-                {tables
-                    .filter((t) => t.etat === "libre")
-                    .map((t) => (
-                        <option key={t.id} value={t.id}>Table {t.numero}</option>
-                    ))
-                }
-            </select>
+            {!id && (
+                <select value={tableId} onChange={(e) => setTableId(e.target.value)}>
+                    <option value="">Choose a table</option>
+                    {tables
+                        .filter((t) => t.etat === "libre")
+                        .map((t) => (
+                            <option key={t.id} value={t.id}>Table {t.numero}</option>
+                        ))
+                    }
+                </select>
+            )}
 
             <h3>Menu</h3>
             {dishes
@@ -118,14 +133,18 @@ function OrderBuilder() {
             }
 
             <h3>Order</h3>
-            {lines.map((line) => (
-                <OrderLine 
+            {lines.map((line) => {
+                const dish = dishes.find((d) => d.id === line.dishId);
+                if (!dish) {
+                    return null;
+                }
+                return <OrderLine 
                     key={line.dishId}
                     line={line}
-                    dish={dishes.find((d) => d.id === line.dishId)}
+                    dish={dish}
                     dispatchLine={dispatchLine}
                 />
-            ))}
+            })}
 
             <p>Total: {total} DH</p>
             <button onClick={handleSubmit}>Save Order</button>
