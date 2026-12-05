@@ -9,26 +9,26 @@ function linesReducer(lines, action) {
     if (action.type === "add") {
         const exists = lines.find((l) => l.dishId === action.dishId);
         if (exists) {
-            return lines.map((l) => (l.dishId === action.dishId ? {...l, qte: l.qte + 1 } : 1)) 
+            return lines.map((l) => (l.dishId === action.dishId ? { ...l, qte: l.qte + 1 } : l));
         }
-        return [...lines, { dishId: action.dishId, qte: 1, remarque: ""}];
+        return [...lines, { dishId: action.dishId, qte: 1, remarque: "" }];
     }
     if (action.type === "increase") {
-        return lines.map((l) => (l.dishId === action.dishId ? {...l, qte: l.qte + 1} : 1))
+        return lines.map((l) => (l.dishId === action.dishId ? { ...l, qte: l.qte + 1 } : l));
     }
     if (action.type === "decrease") {
-        return lines.map((l) => (l.dishId === action.dishId && l.qte > 1 ? {...l, qte: l.qte - 1} : 1))
+        return lines.map((l) => (l.dishId === action.dishId && l.qte > 1 ? { ...l, qte: l.qte - 1 } : l));
     }
     if (action.type === "remark") {
-        return lines.map((l) => (l.dishId === action.dishId ? {...l, remarque: action.remarque} : 1))
+        return lines.map((l) => (l.dishId === action.dishId ? { ...l, remarque: action.remarque } : l));
     }
     if (action.type === "remove") {
-        return lines.filter((l) => l.dishId !== action.dishId)
+        return lines.filter((l) => l.dishId !== action.dishId);
     }
     if (action.type === "reset") {
-        return []
+        return [];
     }
-    return lines
+    return lines;
 }
 
 function OrderBuilder() {

@@ -25,12 +25,26 @@ export const deleteOrder = createAsyncThunk("orders/delete", async function (id)
     return id
 })
 
+export const closeOrder = createAsyncThunk("orders/close", async function (order) {
+    const response = await api.patch("/orders/" + order.id, { statut: "cloturee"});
+    await api.patch("/tables/" + order.tableId, { etat: "libre" });
+    return response.data;
+})
+
 const ordersSlice = createSlice({
     name: "orders",
     initialState: { list: [], status: "idle", error: null},
     reducers: {},
     extraReducers: function (builder) {
-        builder.addCase(fetchOrders.pending, function (state) {
+        builder.addCase(closeOrder.fulfilled, function (state, action) {
+            state.list = state.list.map(function (o) {
+                return o.id === action.payload.id ? action.payload : o;
+            })
+        })
+        .addCase(closeOrder.rejected, function (state, action) {
+            state.error = action.error.message;
+        })
+        .addCase(fetchOrders.pending, function (state) {
             state.status = "loading"
             state.error = null
         })
