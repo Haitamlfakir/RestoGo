@@ -1,8 +1,9 @@
 import { useEffect, useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import { useNavigate, useParams } from "react-router-dom"
-import { fetchOrders } from "../features/orders/orderSlice";
+import { deleteOrder, fetchOrders } from "../features/orders/orderSlice";
 import BillModal from "../components/BillModal";
+import api from "../api/axios";
 
 function OrderDetailPage() {
     const {id} = useParams();
@@ -10,12 +11,27 @@ function OrderDetailPage() {
     const dispatch = useDispatch();
     const orders = useSelector((state) => state.orders.list);
     const [showBill, setShowBill] = useState(false);
+    const [message, setMessage] = useState("");
 
     useEffect(() => {
         dispatch(fetchOrders());
     }, [dispatch]);
 
     const order = orders.find((o) => o.id === Number(id));
+
+    async function handleCancel() {
+        if (!window.confirm("Cancel this order?")) {
+            return;
+        }
+
+        try {
+            await api.patch("/tables/" + order.tableId, { etat: "libre"});
+            await dispatch(deleteOrder(order.id)).unwrap();
+            navigate("/orders")
+        } catch (error) {
+            setMessage("Error: " + error.message);            
+        }
+    }
 
     if (!order) {
         return <p>Order not found or still loading...</p>
@@ -32,6 +48,7 @@ function OrderDetailPage() {
                 <>
                     <button onClick={() => navigate("/orders/" + order.id + "/edit")}>Edit</button>
                     <button onClick={() => setShowBill(true)}>Bill</button>
+                    <button onClick={handleCancel}>Cancel order</button>
                 </>
             )}
             <button onClick={() => navigate("/orders")}>Back to orders</button>
