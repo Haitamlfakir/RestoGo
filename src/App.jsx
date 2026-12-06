@@ -6,6 +6,7 @@ import NotFoundPage from "./pages/NotFoundPage";
 import Navbar from "./components/Navbar";
 import KitchenPage from "./pages/KitchenPage";
 import HomePage from "./pages/HomePage";
+import ReportsPage from "./pages/ReportsPage";
 
 function App() {
   return (
@@ -21,6 +22,7 @@ function App() {
         <Route path="/orders/:id/edit" element={<OrderBuilder key="edit" />} />
         <Route path="/orders/:id" element={<OrderDetailPage />} />
         <Route path="/kitchen" element={<KitchenPage />} />
+        <Route path="/reports" element={<ReportsPage />} />
         <Route path="*" element={<NotFoundPage />} />
       </Routes>
     </div>

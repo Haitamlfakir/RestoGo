@@ -44,7 +44,7 @@ export default function Navbar() {
           Menu
         </NavLink>
         <NavLink to="/kitchen">Kitchen</NavLink>
-        <NavLink to="/report">Report</NavLink>
+        <NavLink to="/reports">Report</NavLink>
       </div>
     </nav>
   );
