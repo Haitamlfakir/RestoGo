@@ -11,10 +11,7 @@ import ReportsPage from "./pages/ReportsPage";
 function App() {
   return (
     <div>
-      <nav>
-        <Navbar />
-      </nav>
-
+      <Navbar />
       <Routes>
         <Route path="/" element={<HomePage />} />
         <Route path="/orders" element={<OrdersPage />} />
