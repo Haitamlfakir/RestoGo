@@ -32,22 +32,26 @@ p {
 }
 
 /* Navbar */
-nav {
+.navbar {
   background-color: #8b2e1f;
   padding: 14px 20px;
   border-radius: 8px;
   margin-bottom: 25px;
 }
 
-nav a {
+.navbar a {
   color: white;
   text-decoration: none;
   font-weight: bold;
   margin-right: 15px;
 }
 
-nav a:hover {
+.navbar a:hover {
   text-decoration: underline;
+}
+
+.navbar-links {
+  color: #e0d6c8;
 }
 
 /* Links */
