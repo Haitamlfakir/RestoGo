@@ -3,12 +3,13 @@ import OrdersPage from "./pages/OrdersPage";
 import OrderBuilder from "./features/orders/OrderBuilder";
 import OrderDetailPage from "./pages/OrderDetailPage";
 import NotFoundPage from "./pages/NotFoundPage";
+import Navbar from "./components/Navbar";
 
 function App() {
   return (
     <div>
       <nav>
-        <Link to={"/orders"}>Orders</Link> | <Link to={"/orders/new"}>New Order</Link>
+        <Navbar />
       </nav>
 
       <Routes>

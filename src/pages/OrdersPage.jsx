@@ -1,7 +1,7 @@
 import { useEffect } from "react";
 import { useDispatch, useSelector } from "react-redux"
 import { fetchOrders } from "../features/orders/orderSlice";
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 
 function OrdersPage() {
     const dispatch = useDispatch();
@@ -11,9 +11,12 @@ function OrdersPage() {
         dispatch(fetchOrders())
     }, [dispatch]);
 
+    const navigate = useNavigate();
+
     return (
         <div>
             <h2>Open orders</h2>
+            <button onClick={() => navigate("/orders/new")}>+ New order</button>
             {status === "loading" && <p>Loading...</p>}
             {error && <p>Error: {error}</p>}
 

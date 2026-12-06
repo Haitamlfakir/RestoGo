@@ -158,6 +158,7 @@ function OrderBuilder() {
 
             <p>Total: {total} DH</p>
             <button onClick={handleSubmit}>Save Order</button>
+            <button onClick={() => navigate("/orders")}>Cancel</button>
             {message && <p className="error">{message}</p>}
         </div>
     )
