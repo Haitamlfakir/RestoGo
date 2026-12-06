@@ -34,18 +34,14 @@ export default function Navbar() {
         </span>
       </NavLink>
       <div className="navbar-links">
-        <NavLink to="/dashboard" end>
-          Dashboard
+        <NavLink to="/orders" end>
+          Orders
         </NavLink>
-        <NavLink to="/menu" end>
-          Menu
-        </NavLink>
-        <NavLink to="/categories">Categories</NavLink>
         <NavLink to="/tables" end>
           Tables
         </NavLink>
-        <NavLink to="/orders" end>
-          Orders
+        <NavLink to="/menu" end>
+          Menu
         </NavLink>
         <NavLink to="/kitchen">Kitchen</NavLink>
         <NavLink to="/report">Report</NavLink>

@@ -26,7 +26,11 @@ export const deleteOrder = createAsyncThunk("orders/delete", async function (id)
 })
 
 export const closeOrder = createAsyncThunk("orders/close", async function (order) {
-    const response = await api.patch("/orders/" + order.id, { statut: "cloturee"});
+    const today = new Date().toISOString().slice(0, 10);
+    const response = await api.patch("/orders/" + order.id, { 
+        statut: "cloturee",
+        dateCloture: today
+    });
     await api.patch("/tables/" + order.tableId, { etat: "libre" });
     return response.data;
 })

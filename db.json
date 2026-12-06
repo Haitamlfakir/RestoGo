@@ -195,5 +195,50 @@
       "etat": "libre"
     }
   ],
-  "orders": []
+  "orders": [
+    {
+      "tableId": 3,
+      "lignes": [
+        {
+          "dishId": 1,
+          "qte": 1,
+          "remarque": ""
+        },
+        {
+          "dishId": 9,
+          "qte": 1,
+          "remarque": ""
+        },
+        {
+          "dishId": 16,
+          "qte": 1,
+          "remarque": ""
+        },
+        {
+          "dishId": 15,
+          "qte": 3,
+          "remarque": ""
+        }
+      ],
+      "statut": "cloturee",
+      "total": 143,
+      "date": "2026-12-06",
+      "id": 1
+    },
+    {
+      "tableId": 1,
+      "lignes": [
+        {
+          "dishId": 1,
+          "qte": 1,
+          "remarque": ""
+        }
+      ],
+      "statut": "cloturee",
+      "total": 25,
+      "date": "2026-12-06",
+      "id": 2,
+      "dateCloture": "2026-12-06"
+    }
+  ]
 }
