@@ -34,7 +34,7 @@ export default function Navbar() {
         </span>
       </NavLink>
       <div className="navbar-links">
-        <NavLink to="/" end>
+        <NavLink to="/dashboard" end>
           Dashboard
         </NavLink>
         <NavLink to="/menu" end>

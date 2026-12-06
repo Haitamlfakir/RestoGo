@@ -195,48 +195,5 @@
       "etat": "libre"
     }
   ],
-  "orders": [
-    {
-      "tableId": 1,
-      "lignes": [
-        {
-          "dishId": 2,
-          "qte": 1,
-          "remarque": ""
-        }
-      ],
-      "statut": "cloturee",
-      "total": 60,
-      "date": "2026-12-05",
-      "id": 1
-    },
-    {
-      "tableId": 1,
-      "lignes": [
-        {
-          "dishId": 2,
-          "qte": 1,
-          "remarque": "never djaj"
-        }
-      ],
-      "statut": "cloturee",
-      "total": 60,
-      "date": "2026-12-05",
-      "id": 2
-    },
-    {
-      "tableId": 1,
-      "lignes": [
-        {
-          "dishId": 2,
-          "qte": 2,
-          "remarque": ""
-        }
-      ],
-      "statut": "cloturee",
-      "total": 120,
-      "date": "2026-12-05",
-      "id": 3
-    }
-  ]
+  "orders": []
 }

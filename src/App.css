@@ -106,12 +106,111 @@ select:focus, input:focus {
 }
 
 /* Order cards {ordersPage.jsx} */
+.page-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+.page-header h2 {
+  margin: 0;
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+.empty {
+  background-color: white;
+  border: 2px dashed #cfc3b3;
+  border-radius: 10px;
+  padding: 30px;
+  text-align: center;
+  color: #6b5f52;
+}
+
+.orders-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 16px;
+}
+
 .order-card {
   background-color: white;
   border: 1px solid #e0d6c8;
-  border-radius: 8px;
-  padding: 12px 16px;
-  margin-bottom: 10px;
+  border-left: 5px solid #8b2e1f;
+  border-radius: 10px;
+  padding: 14px 16px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.06);
+}
+
+.order-card:hover {
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.12);
+}
+
+.order-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 8px;
+}
+
+.order-table {
+  font-size: 18px;
+  font-weight: bold;
+  color: #8b2e1f;
+}
+
+.order-info {
+  margin: 2px 0;
+  color: #6b5f52;
+  font-size: 14px;
+}
+
+.order-bottom {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 12px;
+  padding-top: 10px;
+  border-top: 1px solid #e0d6c8;
+}
+
+.order-total {
+  font-size: 18px;
+  font-weight: bold;
+}
+
+.details-link {
+  background-color: #8b2e1f;
+  color: white;
+  padding-inline: 6px 12px;
+  border-radius: 6px;
+  text-decoration: none;
+  font-size: 14px;
+}
+
+.details-link:hover {
+  background-color: #6f2418;
+}
+
+/* Status Badges */
+.badge {
+  padding: 3px 10px;
+  border-radius: 10px;
+  font-size: 12px;
+  font-weight: bold;
+}
+
+.badge-progress {
+  background-color: #fff1cc;
+  color: #8a6100;
+}
+
+.badge-ready {
+  background-color: #d8f2dc;
+  color: #1d6b2c;
 }
 
 /* Menu Cards */
@@ -139,6 +238,11 @@ select:focus, input:focus {
   height: 110px;
   object-fit: cover;
   border-radius: 8px;
+}
+
+.dish-prix {
+  color: #1d6b2c;
+  font-weight: bold;
 }
 
 .no-image {

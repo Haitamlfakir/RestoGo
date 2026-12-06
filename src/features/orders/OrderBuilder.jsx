@@ -123,24 +123,26 @@ function OrderBuilder() {
             )}
 
             <h3>Menu</h3>
-            {dishes
-                .filter((d) => d.disponible)
-                .map((d) => (
-                    <div
-                        key={d.id}
-                        className="dish-card"
-                        onClick={() => dispatchLine({ type: "add", dishId: d.id})}
-                    >
-                        {d.image ? (
-                            <img src={d.image} alt={d.nom} />
-                        ) : (
-                            <div className="no-image">No image</div>
-                        )}
-                        <p>{d.nom}</p>
-                        <p>{d.prix} DH</p>
-                    </div>
-                ))
-            }
+            <div className="menu">
+                {dishes
+                    .filter((d) => d.disponible)
+                    .map((d) => (
+                        <div
+                            key={d.id}
+                            className="dish-card"
+                            onClick={() => dispatchLine({ type: "add", dishId: d.id})}
+                        >
+                            {d.image ? (
+                                <img src={d.image} alt={d.nom} />
+                            ) : (
+                                <div className="no-image">No image</div>
+                            )}
+                            <p>{d.nom}</p>
+                            <p className="dish-prix">{d.prix} DH</p>
+                        </div>
+                    ))
+                }
+            </div>
 
             <h3>Order</h3>
             {lines.map((line) => {
