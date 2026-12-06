@@ -20,10 +20,10 @@ function OrdersPage() {
             {list
                 .filter((o) => o.statut !== "cloturee")
                 .map((o) => (
-                    <p key={o.id}>
+                    <div className="order/card" key={o.id}>
                         Order {o.id} - Table {o.tableId} - {o.total} DH - {o.statut} {""}
                         <Link to={"/orders/" + o.id}>Details</Link>
-                    </p>
+                    </div>
                 ))
             }
         </div>

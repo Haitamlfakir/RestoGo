@@ -6,7 +6,7 @@
       "categorie": "entrées",
       "prix": 25,
       "disponible": true,
-      "image": ""
+      "image": "/images/salade-marocaine.jpg"
     },
     {
       "id": 2,
@@ -14,7 +14,7 @@
       "categorie": "entrées",
       "prix": 20,
       "disponible": true,
-      "image": ""
+      "image": "/images/harira.jpg"
     },
     {
       "id": 3,
@@ -22,7 +22,7 @@
       "categorie": "entrées",
       "prix": 30,
       "disponible": true,
-      "image": ""
+      "image": "/images/briouates.jpg"
     },
     {
       "id": 4,
@@ -30,7 +30,7 @@
       "categorie": "entrées",
       "prix": 25,
       "disponible": true,
-      "image": ""
+      "image": "/images/zaalouk.jpg"
     },
     {
       "id": 5,
@@ -38,7 +38,7 @@
       "categorie": "plats",
       "prix": 60,
       "disponible": true,
-      "image": ""
+      "image": "/images/tajine-poulet.jpg"
     },
     {
       "id": 6,
@@ -46,7 +46,7 @@
       "categorie": "plats",
       "prix": 55,
       "disponible": true,
-      "image": ""
+      "image": "/images/tajine-kefta.jpg"
     },
     {
       "id": 7,
@@ -54,7 +54,7 @@
       "categorie": "plats",
       "prix": 80,
       "disponible": true,
-      "image": ""
+      "image": "/images/couscous-royal.jpg"
     },
     {
       "id": 8,
@@ -62,7 +62,7 @@
       "categorie": "plats",
       "prix": 70,
       "disponible": true,
-      "image": ""
+      "image": "/images/pastilla.jpg"
     },
     {
       "id": 9,
@@ -70,7 +70,7 @@
       "categorie": "plats",
       "prix": 65,
       "disponible": true,
-      "image": ""
+      "image": "/images/brochettes-mixtes.jpg"
     },
     {
       "id": 10,
@@ -86,7 +86,7 @@
       "categorie": "desserts",
       "prix": 25,
       "disponible": true,
-      "image": ""
+      "image": "/images/patisserie.jpg"
     },
     {
       "id": 12,
@@ -94,7 +94,7 @@
       "categorie": "desserts",
       "prix": 20,
       "disponible": true,
-      "image": ""
+      "image": "/images/salade-fruits.jpg"
     },
     {
       "id": 13,
@@ -102,7 +102,7 @@
       "categorie": "desserts",
       "prix": 20,
       "disponible": true,
-      "image": ""
+      "image": "/images/creme-caramel.jpg"
     },
     {
       "id": 14,
@@ -110,7 +110,7 @@
       "categorie": "boissons",
       "prix": 10,
       "disponible": true,
-      "image": ""
+      "image": "/images/the-menthe.jpg"
     },
     {
       "id": 15,
@@ -118,7 +118,7 @@
       "categorie": "boissons",
       "prix": 15,
       "disponible": true,
-      "image": ""
+      "image": "/images/jus-orange.jpg"
     },
     {
       "id": 16,
@@ -126,7 +126,7 @@
       "categorie": "boissons",
       "prix": 8,
       "disponible": true,
-      "image": ""
+      "image": "/images/eau-minerale.jpg"
     },
     {
       "id": 17,
@@ -134,7 +134,7 @@
       "categorie": "boissons",
       "prix": 12,
       "disponible": true,
-      "image": ""
+      "image": "/images/soda.jpg"
     },
     {
       "id": 18,
@@ -142,7 +142,7 @@
       "categorie": "boissons",
       "prix": 10,
       "disponible": true,
-      "image": ""
+      "image": "/images/cafe.jpg"
     }
   ],
   "tables": [

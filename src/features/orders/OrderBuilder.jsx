@@ -126,9 +126,19 @@ function OrderBuilder() {
             {dishes
                 .filter((d) => d.disponible)
                 .map((d) => (
-                    <button key={d.id} onClick={() => dispatchLine({type: "add", dishId: d.id})}>
-                        {d.nom} ({d.prix} DH)
-                    </button>
+                    <div
+                        key={d.id}
+                        className="dish-card"
+                        onClick={() => dispatchLine({ type: "add", dishId: d.id})}
+                    >
+                        {d.image ? (
+                            <img src={d.image} alt={d.nom} />
+                        ) : (
+                            <div className="no-image">No image</div>
+                        )}
+                        <p>{d.nom}</p>
+                        <p>{d.prix} DH</p>
+                    </div>
                 ))
             }
 
@@ -148,7 +158,7 @@ function OrderBuilder() {
 
             <p>Total: {total} DH</p>
             <button onClick={handleSubmit}>Save Order</button>
-            {message && <p>{message}</p>}
+            {message && <p className="error">{message}</p>}
         </div>
     )
 }

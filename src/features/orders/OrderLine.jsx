@@ -1,6 +1,7 @@
 function OrderLine({line, dish, dispatchLine}) {
     return (
-        <div>
+        <div className="order-line">
+            {dish.image && <img src={dish.image} alt={dish.nom} className="line-image" />}
             <span>{dish.nom} - {dish.prix} DH</span>
 
             <button onClick={() => dispatchLine({type: "decrease", dishId: line.dishId})}>-</button>

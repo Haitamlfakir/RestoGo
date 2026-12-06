@@ -52,7 +52,7 @@ function OrderDetailPage() {
             {table ? (
                 <p>Table: {table.numero} ({table.places} places)</p>
             ) : (
-                <p>Table: {order.tableId}</p>
+                <p>Table: {order.table}</p>
             )}
             <p>Status: {order.statut}</p>
             <p>Total: {order.total}</p>
