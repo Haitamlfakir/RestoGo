@@ -12,12 +12,21 @@ function OrderDetailPage() {
     const orders = useSelector((state) => state.orders.list);
     const [showBill, setShowBill] = useState(false);
     const [message, setMessage] = useState("");
+    const [table, setTable] = useState(null);
 
     useEffect(() => {
         dispatch(fetchOrders());
     }, [dispatch]);
 
     const order = orders.find((o) => o.id === Number(id));
+
+    useEffect(() => {
+        if (order) {
+            api.get("/tables/" + order.tableId)
+                .then((response) => setTable(response.data))
+                .catch((error) => setMessage("Network error: " + error.message));
+        }
+    })
 
     async function handleCancel() {
         if (!window.confirm("Cancel this order?")) {
@@ -40,7 +49,11 @@ function OrderDetailPage() {
     return (
         <div>
             <h2>Order {order.id}</h2>
-            <p>Table: {order.tableId}</p>
+            {table ? (
+                <p>Table: {table.numero} ({table.places} places)</p>
+            ) : (
+                <p>Table: {order.tableId}</p>
+            )}
             <p>Status: {order.statut}</p>
             <p>Total: {order.total}</p>
 

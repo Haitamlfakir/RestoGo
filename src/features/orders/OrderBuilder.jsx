@@ -116,7 +116,7 @@ function OrderBuilder() {
                     {tables
                         .filter((t) => t.etat === "libre")
                         .map((t) => (
-                            <option key={t.id} value={t.id}>Table {t.numero}</option>
+                            <option key={t.id} value={t.id}>Table {t.numero} ({t.places} places)</option>
                         ))
                     }
                 </select>

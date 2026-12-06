@@ -3,13 +3,37 @@
     {
       "id": 1,
       "nom": "Salade marocaine",
-      "categorie": "entrees",
+      "categorie": "entrées",
       "prix": 25,
       "disponible": true,
       "image": ""
     },
     {
       "id": 2,
+      "nom": "Harira",
+      "categorie": "entrées",
+      "prix": 20,
+      "disponible": true,
+      "image": ""
+    },
+    {
+      "id": 3,
+      "nom": "Briouates",
+      "categorie": "entrées",
+      "prix": 30,
+      "disponible": true,
+      "image": ""
+    },
+    {
+      "id": 4,
+      "nom": "Zaalouk",
+      "categorie": "entrées",
+      "prix": 25,
+      "disponible": true,
+      "image": ""
+    },
+    {
+      "id": 5,
       "nom": "Tajine poulet",
       "categorie": "plats",
       "prix": 60,
@@ -17,8 +41,104 @@
       "image": ""
     },
     {
-      "id": 3,
-      "nom": "The a la menthe",
+      "id": 6,
+      "nom": "Tajine kefta",
+      "categorie": "plats",
+      "prix": 55,
+      "disponible": true,
+      "image": ""
+    },
+    {
+      "id": 7,
+      "nom": "Couscous royal",
+      "categorie": "plats",
+      "prix": 80,
+      "disponible": true,
+      "image": ""
+    },
+    {
+      "id": 8,
+      "nom": "Pastilla",
+      "categorie": "plats",
+      "prix": 70,
+      "disponible": true,
+      "image": ""
+    },
+    {
+      "id": 9,
+      "nom": "Brochettes mixtes",
+      "categorie": "plats",
+      "prix": 65,
+      "disponible": true,
+      "image": ""
+    },
+    {
+      "id": 10,
+      "nom": "Tanjia",
+      "categorie": "plats",
+      "prix": 75,
+      "disponible": false,
+      "image": ""
+    },
+    {
+      "id": 11,
+      "nom": "Pâtisserie marocaine",
+      "categorie": "desserts",
+      "prix": 25,
+      "disponible": true,
+      "image": ""
+    },
+    {
+      "id": 12,
+      "nom": "Salade de fruits",
+      "categorie": "desserts",
+      "prix": 20,
+      "disponible": true,
+      "image": ""
+    },
+    {
+      "id": 13,
+      "nom": "Crème caramel",
+      "categorie": "desserts",
+      "prix": 20,
+      "disponible": true,
+      "image": ""
+    },
+    {
+      "id": 14,
+      "nom": "Thé à la menthe",
+      "categorie": "boissons",
+      "prix": 10,
+      "disponible": true,
+      "image": ""
+    },
+    {
+      "id": 15,
+      "nom": "Jus d'orange",
+      "categorie": "boissons",
+      "prix": 15,
+      "disponible": true,
+      "image": ""
+    },
+    {
+      "id": 16,
+      "nom": "Eau minérale",
+      "categorie": "boissons",
+      "prix": 8,
+      "disponible": true,
+      "image": ""
+    },
+    {
+      "id": 17,
+      "nom": "Soda",
+      "categorie": "boissons",
+      "prix": 12,
+      "disponible": true,
+      "image": ""
+    },
+    {
+      "id": 18,
+      "nom": "Café",
       "categorie": "boissons",
       "prix": 10,
       "disponible": true,
@@ -29,13 +149,49 @@
     {
       "id": 1,
       "numero": 1,
-      "places": 4,
+      "places": 2,
       "etat": "libre"
     },
     {
       "id": 2,
       "numero": 2,
       "places": 2,
+      "etat": "libre"
+    },
+    {
+      "id": 3,
+      "numero": 3,
+      "places": 4,
+      "etat": "libre"
+    },
+    {
+      "id": 4,
+      "numero": 4,
+      "places": 4,
+      "etat": "libre"
+    },
+    {
+      "id": 5,
+      "numero": 5,
+      "places": 4,
+      "etat": "libre"
+    },
+    {
+      "id": 6,
+      "numero": 6,
+      "places": 6,
+      "etat": "libre"
+    },
+    {
+      "id": 7,
+      "numero": 7,
+      "places": 6,
+      "etat": "libre"
+    },
+    {
+      "id": 8,
+      "numero": 8,
+      "places": 8,
       "etat": "libre"
     }
   ],
