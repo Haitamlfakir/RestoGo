@@ -77,8 +77,8 @@
       "nom": "Tanjia",
       "categorie": "plats",
       "prix": 75,
-      "disponible": false,
-      "image": ""
+      "disponible": true,
+      "image": "/images/tanjia.jpg"
     },
     {
       "id": 11,
