@@ -1,7 +1,7 @@
 import { useState, useEffect } from "react";
-import { CATEGORIES } from "./dishesSlice";
+import { categories } from "./dishesSlice";
 
-const empty = { nom: "", prix: "", categorie: CATEGORIES[1], image: "", disponible: true };
+const empty = { nom: "", prix: "", categorie: categories[1], image: "", disponible: true };
 
 function DishForm({ initialData, onSubmit, onCancel }) {
     const [form, setForm] = useState(empty);
@@ -46,7 +46,7 @@ function DishForm({ initialData, onSubmit, onCancel }) {
             <input name="prix" type="number" step="0.01" placeholder="Prix" value={form.prix} onChange={handleChange} />
 
             <select name="categorie" value={form.categorie} onChange={handleChange}>
-                {CATEGORIES.map((c) => (
+                {categories.map((c) => (
                     <option key={c} value={c}>{c}</option>
                 ))}
             </select>

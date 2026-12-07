@@ -3,7 +3,7 @@
     {
       "id": 1,
       "nom": "Salade marocaine",
-      "CATEGORIE": "entrées",
+      "categorie": "entrées",
       "prix": 25,
       "disponible": true,
       "image": "/images/salade-marocaine.jpg"
@@ -11,16 +11,15 @@
     {
       "id": 2,
       "nom": "Harira",
-      "CATEGORIE": "entrées",
+      "categorie": "entrées",
       "prix": 20,
       "disponible": true,
-      "image": "/images/harira.jpg",
-      "categorie": "plats"
+      "image": "/images/harira.jpg"
     },
     {
       "id": 3,
       "nom": "Briouates",
-      "CATEGORIE": "entrées",
+      "categorie": "entrées",
       "prix": 30,
       "disponible": true,
       "image": "/images/briouates.jpg"
@@ -28,7 +27,7 @@
     {
       "id": 4,
       "nom": "Zaalouk",
-      "CATEGORIE": "entrées",
+      "categorie": "entrées",
       "prix": 25,
       "disponible": true,
       "image": "/images/zaalouk.jpg"
@@ -36,7 +35,7 @@
     {
       "id": 5,
       "nom": "Tajine poulet",
-      "CATEGORIE": "plats",
+      "categorie": "plats",
       "prix": 60,
       "disponible": true,
       "image": "/images/tajine-poulet.jpg"
@@ -44,7 +43,7 @@
     {
       "id": 6,
       "nom": "Tajine kefta",
-      "CATEGORIE": "plats",
+      "categorie": "plats",
       "prix": 55,
       "disponible": true,
       "image": "/images/tajine-kefta.jpg"
@@ -52,7 +51,7 @@
     {
       "id": 7,
       "nom": "Couscous royal",
-      "CATEGORIE": "plats",
+      "categorie": "plats",
       "prix": 80,
       "disponible": true,
       "image": "/images/couscous-royal.jpg"
@@ -60,7 +59,7 @@
     {
       "id": 8,
       "nom": "Pastilla",
-      "CATEGORIE": "plats",
+      "categorie": "plats",
       "prix": 70,
       "disponible": true,
       "image": "/images/pastilla.jpg"
@@ -68,7 +67,7 @@
     {
       "id": 9,
       "nom": "Brochettes mixtes",
-      "CATEGORIE": "plats",
+      "categorie": "plats",
       "prix": 65,
       "disponible": true,
       "image": "/images/brochettes-mixtes.jpg"
@@ -76,7 +75,7 @@
     {
       "id": 10,
       "nom": "Tanjia",
-      "CATEGORIE": "plats",
+      "categorie": "plats",
       "prix": 75,
       "disponible": true,
       "image": "/images/tanjia.jpg"
@@ -84,7 +83,7 @@
     {
       "id": 11,
       "nom": "Pâtisserie marocaine",
-      "CATEGORIE": "desserts",
+      "categorie": "desserts",
       "prix": 25,
       "disponible": true,
       "image": "/images/patisserie.jpg"
@@ -92,7 +91,7 @@
     {
       "id": 12,
       "nom": "Salade de fruits",
-      "CATEGORIE": "desserts",
+      "categorie": "desserts",
       "prix": 20,
       "disponible": true,
       "image": "/images/salade-fruits.jpg"
@@ -100,7 +99,7 @@
     {
       "id": 13,
       "nom": "Crème caramel",
-      "CATEGORIE": "desserts",
+      "categorie": "desserts",
       "prix": 20,
       "disponible": true,
       "image": "/images/creme-caramel.jpg"
@@ -108,7 +107,7 @@
     {
       "id": 14,
       "nom": "Thé à la menthe",
-      "CATEGORIE": "boissons",
+      "categorie": "boissons",
       "prix": 10,
       "disponible": true,
       "image": "/images/the-menthe.jpg"
@@ -116,7 +115,7 @@
     {
       "id": 15,
       "nom": "Jus d'orange",
-      "CATEGORIE": "boissons",
+      "categorie": "boissons",
       "prix": 15,
       "disponible": true,
       "image": "/images/jus-orange.jpg"
@@ -124,7 +123,7 @@
     {
       "id": 16,
       "nom": "Eau minérale",
-      "CATEGORIE": "boissons",
+      "categorie": "boissons",
       "prix": 8,
       "disponible": true,
       "image": "/images/eau-minerale.jpg"
@@ -132,7 +131,7 @@
     {
       "id": 17,
       "nom": "Soda",
-      "CATEGORIE": "boissons",
+      "categorie": "boissons",
       "prix": 12,
       "disponible": true,
       "image": "/images/soda.jpg"
@@ -140,7 +139,7 @@
     {
       "id": 18,
       "nom": "Café",
-      "CATEGORIE": "boissons",
+      "categorie": "boissons",
       "prix": 10,
       "disponible": true,
       "image": "/images/cafe.jpg"

@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
-import { fetchDishes, addDish, updateDish, deleteDish, CATEGORIES } from "./dishesSlice";
+import { fetchDishes, addDish, updateDish, deleteDish, categories } from "./dishesSlice";
 import DishCard from "./DishCard";
 import DishForm from "./DishForm";
 
@@ -64,7 +64,7 @@ function MenuManager() {
             {showForm && <DishForm initialData={editing} onSubmit={handleSubmit} onCancel={handleCancel} />}
 
             <div>
-                {["Tous", ...CATEGORIES].map((c) => (
+                {["Tous", ...categories].map((c) => (
                     <button
                         key={c}
                         onClick={() => setCategory(c)}

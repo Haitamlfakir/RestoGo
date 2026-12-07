@@ -1,7 +1,7 @@
 import { createSlice, createAsyncThunk } from "@reduxjs/toolkit";
 import api from "../../api/axios";
 
-export const CATEGORIES = ["entrées", "plats", "desserts", "boissons"];
+export const categories = ["entrées", "plats", "desserts", "boissons"];
 
 // READ
 export const fetchDishes = createAsyncThunk("dishes/fetch", async function () {
