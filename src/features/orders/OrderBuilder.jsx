@@ -1,9 +1,10 @@
 import { useEffect, useMemo, useReducer, useState } from "react";
-import { useDispatch } from "react-redux";
+import { useDispatch, useSelector } from "react-redux";
 import api from "../../api/axios";
 import { addOrder, updateOrder } from "./orderSlice";
 import OrderLine from "./OrderLine";
 import { useNavigate, useParams } from "react-router-dom";
+import { fetchDishes } from "../dishes/dishesSlice";
 
 // lines = dishes of the order being built
 function linesReducer(lines, action) {
@@ -39,17 +40,15 @@ function OrderBuilder() {
     const {id} = useParams(); // exists only on /orders/:id/edit
     const navigate = useNavigate();
     const dispatch = useDispatch();
+    const dishes = useSelector((state) => state.dishes.list);
     const [lines, dispatchLine] = useReducer(linesReducer, []);
-    const [dishes, setDishes] = useState([]);
     const [tables, setTables] = useState([]);
     const [tableId, setTableId] = useState("");
     const [message, setMessage] = useState("");
 
     async function loadData() {
         try {
-            const dishesResponse = await api.get("/dishes");
             const tablesResponse = await api.get("/tables");
-            setDishes(dishesResponse.data);
             setTables(tablesResponse.data);
 
             if (id) {
@@ -65,6 +64,10 @@ function OrderBuilder() {
     useEffect(() => {
         loadData();
     }, [id]);
+
+    useEffect(() => {
+        dispatch(fetchDishes());
+    }, [dispatch])
 
     const total = useMemo(() => {
         let sum = 0;

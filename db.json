@@ -143,6 +143,14 @@
       "prix": 10,
       "disponible": true,
       "image": "/images/cafe.jpg"
+    },
+    {
+      "nom": "Bissara",
+      "prix": 20,
+      "categorie": "plats",
+      "image": "/images/bissara.jpg",
+      "disponible": false,
+      "id": 19
     }
   ],
   "tables": [
