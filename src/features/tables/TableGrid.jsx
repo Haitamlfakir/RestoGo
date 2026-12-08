@@ -1,71 +1,97 @@
-import React, { useEffect, useState } from "react";
+import React, { useEffect } from "react";
 import { useDispatch, useSelector } from "react-redux";
-import { fetchTables, addTable, updateTable, deleteTable } from "./tablesSlice";
 
-export default function TableGrid() {
+import {
+  fetchTables,
+  updateTable,
+  deleteTable,
+} from "./tablesSlice";
+
+function TableGrid() {
   const dispatch = useDispatch();
-  const { list, status, error } = useSelector((state) => state.tables);
 
-  const [number, setNumber] = useState("");
-  const [seats, setSeats] = useState(4);
+  const tables = useSelector((state) => state.tables.list);
+  const status = useSelector((state) => state.tables.status);
+  const error = useSelector((state) => state.tables.error);
 
   useEffect(() => {
-    if (status === "idle") dispatch(fetchTables());
-  }, [status, dispatch]);
+    dispatch(fetchTables());
+  }, [dispatch]);
+
+  const statusClasses = {
+    libre: "available",
+    occupée: "occupied",
+    reserved: "reserved",
+  };
+
+  const statusLabels = {
+    libre: "Disponible",
+    occupée: "Occupée",
+    reserved: "Réservée",
+  };
 
   function toggleStatus(table) {
-    dispatch(updateTable({ id: table.id, status: table.status === "libre" ? "occupée" : "libre" }));
+    const newStatus =
+      table.status === "libre" ? "occupée" : "libre";
+
+    dispatch(
+      updateTable({
+        ...table,
+        status: newStatus,
+      })
+    );
   }
 
-  function handleAdd(e) {
-    e.preventDefault();
-    if (!number) return;
-    dispatch(addTable({ number: Number(number), seats: Number(seats) }));
-    setNumber("");
+  function removeTable(id) {
+    dispatch(deleteTable(id));
   }
-
-  const free = list.filter((t) => t.status === "libre").length;
 
   return (
-    <div style={{ padding: 16 }}>
-      <h2>Tables du restaurant</h2>
-      <p>{free} libre(s) / {list.length - free} occupée(s)</p>
+    <div className="table-grid">
+      {status === "loading" && <p>Chargement des tables...</p>}
 
-      <form onSubmit={handleAdd} style={{ display: "flex", gap: 8, marginBottom: 16 }}>
-        <input type="number" min="1" placeholder="N° table" value={number} onChange={(e) => setNumber(e.target.value)} />
-        <input type="number" min="1" placeholder="Places" value={seats} onChange={(e) => setSeats(e.target.value)} />
-        <button type="submit">Ajouter</button>
-      </form>
+      {status === "failed" && <p>Erreur : {error}</p>}
 
-      {status === "loading" && <p>Chargement...</p>}
-      {error && <p style={{ color: "crimson" }}>{error}</p>}
+      {status === "succeeded" && tables.length === 0 && (
+        <p>Aucune table disponible.</p>
+      )}
 
-      <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(140px, 1fr))", gap: 12 }}>
-        {list.map((t) => {
-          const isFree = t.status === "libre";
-          return (
-            <div
-              key={t.id}
-              style={{
-                border: "2px solid " + (isFree ? "green" : "crimson"),
-                background: isFree ? "#eaf7ea" : "#fdeaea",
-                borderRadius: 8,
-                padding: 12,
-                textAlign: "center",
-                color: "#222",
-              }}
+      {tables.map((table) => (
+        <div
+          key={table.id}
+          className={`table-card ${
+            statusClasses[table.status] || "available"
+          }`}
+        >
+          <h3>Table {table.number || table.id}</h3>
+
+          <p>
+            Places : {table.seats || table.capacity || 0}
+          </p>
+
+          <span>
+            {statusLabels[table.status] || "Disponible"}
+          </span>
+
+          <div className="table-actions">
+            <button
+              type="button"
+              onClick={() => toggleStatus(table)}
             >
-              <h3 style={{ margin: 0 }}>Table {t.number}</h3>
-              <small>{t.seats} places</small>
-              <p style={{ margin: "6px 0", fontWeight: "bold" }}>{t.status}</p>
-              <div style={{ display: "flex", gap: 4, justifyContent: "center" }}>
-                <button onClick={() => toggleStatus(t)}>{isFree ? "Occuper" : "Libérer"}</button>
-                <button onClick={() => dispatch(deleteTable(t.id))}>✕</button>
-              </div>
-            </div>
-          );
-        })}
-      </div>
+              {table.status === "libre" ? "Occuper" : "Libérer"}
+            </button>
+
+            <button
+              type="button"
+              onClick={() => removeTable(table.id)}
+            >
+              Supprimer
+            </button>
+          </div>
+        </div>
+      ))}
     </div>
   );
 }
+
+export default TableGrid;
