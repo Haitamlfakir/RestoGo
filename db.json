@@ -158,7 +158,8 @@
       "id": 1,
       "numero": 1,
       "places": 2,
-      "etat": "libre"
+      "etat": "libre",
+      "status": "occupée"
     },
     {
       "id": 2,
