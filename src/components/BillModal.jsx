@@ -1,18 +1,23 @@
 import { useEffect, useState } from "react";
-import { useDispatch } from "react-redux";
+import { useDispatch, useSelector } from "react-redux";
 import api from "../api/axios";
 import { closeOrder } from "../features/orders/orderSlice";
+import { fetchDishes } from "../features/dishes/dishesSlice";
 
 function BillModal({order, onClose}) {
     const dispatch = useDispatch();
-    const [dishes, setDishes] = useState([]);
+    const dishes = useSelector((state) => state.dishes.list);
     const [message, setMessage] = useState("");
 
     useEffect(() => {
         api.get("/dishes")
             .then((response) => setDishes(response.data))
             .catch((error) => setMessage("Network error: " + error.message));
-    }, [])
+    }, []);
+
+    useEffect(() => {
+        dispatch(fetchDishes());
+    }, [dispatch])
 
     async function handlePay() {
         try {
