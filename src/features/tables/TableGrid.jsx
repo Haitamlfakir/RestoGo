@@ -14,6 +14,10 @@ function TableGrid() {
   const tables = useSelector((state) => state.tables.list);
   const status = useSelector((state) => state.tables.status);
   const error = useSelector((state) => state.tables.error);
+
+  const [showForm, setShowForm] = useState(false);
+  const [number, setNumber] = useState("");
+  const [seats, setSeats] = useState("");
   useEffect(() => {
     dispatch(fetchTables());
   }, [dispatch]);

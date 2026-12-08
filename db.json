@@ -201,6 +201,12 @@
       "numero": 8,
       "places": 8,
       "etat": "libre"
+    },
+    {
+      "status": "libre",
+      "number": 9,
+      "seats": 1,
+      "id": 9
     }
   ],
   "orders": [
