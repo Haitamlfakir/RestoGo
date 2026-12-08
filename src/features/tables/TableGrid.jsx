@@ -17,7 +17,7 @@ function TableGrid() {
 
   const [showForm, setShowForm] = useState(false);
   const [number, setNumber] = useState("");
-  const [seats, setSeats] = useState("");
+  const [places, setPlaces] = useState("");
   useEffect(() => {
     dispatch(fetchTables());
   }, [dispatch]);
@@ -56,14 +56,14 @@ async function handleAddTable(e) {
       await dispatch(
         addTable({
           number: Number(number),
-          seats: Number(seats),
+          places: Number(places),
         })
       ).unwrap();
 
        dispatch(fetchTables());
 
       setNumber("");
-      setSeats("");
+      setPlaces("");
       setShowForm(false);
     } catch (error) {
       console.error("Erreur lors de l'ajout :", error);
@@ -96,8 +96,8 @@ async function handleAddTable(e) {
           <input
             type="number"
             placeholder="Nombre de places"
-            value={seats}
-            onChange={(e) => setSeats(e.target.value)}
+            value={places}
+            onChange={(e) => setPlaces(e.target.value)}
             required
             min="1"
           />
@@ -131,7 +131,7 @@ async function handleAddTable(e) {
           <h3>Table {table.number || table.id}</h3>
 
           <p>
-            Places : {table.seats || table.capacity || 0}
+            Places : {table.places || table.capacity || 0}
           </p>
 
           <span>
