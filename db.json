@@ -158,8 +158,7 @@
       "id": 1,
       "numero": 1,
       "places": 2,
-      "etat": "libre",
-      "status": "occupée"
+      "etat": "libre"
     },
     {
       "id": 2,
@@ -233,21 +232,6 @@
       "total": 143,
       "date": "2026-12-06",
       "id": 1
-    },
-    {
-      "tableId": 1,
-      "lignes": [
-        {
-          "dishId": 1,
-          "qte": 1,
-          "remarque": ""
-        }
-      ],
-      "statut": "cloturee",
-      "total": 25,
-      "date": "2026-12-06",
-      "id": 2,
-      "dateCloture": "2026-12-06"
     }
   ]
 }
