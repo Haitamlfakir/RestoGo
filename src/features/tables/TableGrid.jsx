@@ -1,8 +1,9 @@
-import React, { useEffect } from "react";
+import React, { useEffect, useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
 
 import {
   fetchTables,
+  addTable,
   updateTable,
   deleteTable,
 } from "./tablesSlice";
@@ -13,7 +14,6 @@ function TableGrid() {
   const tables = useSelector((state) => state.tables.list);
   const status = useSelector((state) => state.tables.status);
   const error = useSelector((state) => state.tables.error);
-
   useEffect(() => {
     dispatch(fetchTables());
   }, [dispatch]);
@@ -45,9 +45,70 @@ function TableGrid() {
   function removeTable(id) {
     dispatch(deleteTable(id));
   }
+async function handleAddTable(e) {
+    e.preventDefault();
 
+    try {
+      await dispatch(
+        addTable({
+          number: Number(number),
+          seats: Number(seats),
+        })
+      ).unwrap();
+
+       dispatch(fetchTables());
+
+      setNumber("");
+      setSeats("");
+      setShowForm(false);
+    } catch (error) {
+      console.error("Erreur lors de l'ajout :", error);
+    }
+  }
   return (
-    <div className="table-grid">
+     <div>
+      <h2>Gestion des tables</h2>
+
+      <button
+        type="button"
+        onClick={() => setShowForm(!showForm)}
+      >
+        + Ajouter une table
+      </button>
+
+      {showForm && (
+        <form onSubmit={handleAddTable}>
+          <h3>Nouvelle table</h3>
+
+          <input
+            type="number"
+            placeholder="Numéro de table"
+            value={number}
+            onChange={(e) => setNumber(e.target.value)}
+            required
+            min="1"
+          />
+
+          <input
+            type="number"
+            placeholder="Nombre de places"
+            value={seats}
+            onChange={(e) => setSeats(e.target.value)}
+            required
+            min="1"
+          />
+
+          <button type="submit">Ajouter</button>
+
+          <button
+            type="button"
+            onClick={() => setShowForm(false)}
+          >
+            Annuler
+          </button>
+        </form>
+      )}
+
       {status === "loading" && <p>Chargement des tables...</p>}
 
       {status === "failed" && <p>Erreur : {error}</p>}
@@ -55,7 +116,7 @@ function TableGrid() {
       {status === "succeeded" && tables.length === 0 && (
         <p>Aucune table disponible.</p>
       )}
-
+       <div className="table-grid">
       {tables.map((table) => (
         <div
           key={table.id}
@@ -91,7 +152,9 @@ function TableGrid() {
         </div>
       ))}
     </div>
+    </div>
   );
 }
+
 
 export default TableGrid;
