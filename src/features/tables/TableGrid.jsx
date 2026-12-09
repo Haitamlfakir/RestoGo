@@ -12,36 +12,36 @@ function TableGrid() {
   const dispatch = useDispatch();
 
   const tables = useSelector((state) => state.tables.list);
-  const status = useSelector((state) => state.tables.status);
+  const etat = useSelector((state) => state.tables.etat);
   const error = useSelector((state) => state.tables.error);
 
   const [showForm, setShowForm] = useState(false);
-  const [number, setNumber] = useState("");
+  const [numero, setNumero] = useState("");
   const [places, setPlaces] = useState("");
   useEffect(() => {
     dispatch(fetchTables());
   }, [dispatch]);
 
-  const statusClasses = {
+  const etatClasses = {
     libre: "available",
     occupée: "occupied",
     reserved: "reserved",
   };
 
-  const statusLabels = {
+  const etatLabels = {
     libre: "Disponible",
     occupée: "Occupée",
     reserved: "Réservée",
   };
 
-  function toggleStatus(table) {
-    const newStatus =
-      table.status === "libre" ? "occupée" : "libre";
+  function toggleEtat(table) {
+    const newEtat =
+      table.etat === "libre" ? "occupee" : "libre";
 
     dispatch(
       updateTable({
         ...table,
-        status: newStatus,
+        etat: newEtat,
       })
     );
   }
@@ -55,14 +55,15 @@ async function handleAddTable(e) {
     try {
       await dispatch(
         addTable({
-          number: Number(number),
+          numero: Number(numero),
           places: Number(places),
+          etat: "libre"
         })
       ).unwrap();
 
        dispatch(fetchTables());
 
-      setNumber("");
+      setNumero("");
       setPlaces("");
       setShowForm(false);
     } catch (error) {
@@ -87,8 +88,8 @@ async function handleAddTable(e) {
           <input
             type="number"
             placeholder="Numéro de table"
-            value={number}
-            onChange={(e) => setNumber(e.target.value)}
+            value={numero}
+            onChange={(e) => setNumero(e.target.value)}
             required
             min="1"
           />
@@ -113,11 +114,11 @@ async function handleAddTable(e) {
         </form>
       )}
 
-      {status === "loading" && <p>Chargement des tables...</p>}
+      {etat === "loading" && <p>Chargement des tables...</p>}
 
-      {status === "failed" && <p>Erreur : {error}</p>}
+      {etat === "failed" && <p>Erreur : {error}</p>}
 
-      {status === "succeeded" && tables.length === 0 && (
+      {etat === "succeeded" && tables.length === 0 && (
         <p>Aucune table disponible.</p>
       )}
        <div className="table-grid">
@@ -125,25 +126,25 @@ async function handleAddTable(e) {
         <div
           key={table.id}
           className={`table-card ${
-            statusClasses[table.status] || "available"
+            etatClasses[table.etat] || "available"
           }`}
         >
-          <h3>Table {table.number || table.id}</h3>
+          <h3>Table {table.numero || table.id}</h3>
 
           <p>
             Places : {table.places || table.capacity || 0}
           </p>
 
           <span>
-            {statusLabels[table.status] || "Disponible"}
+            {etatLabels[table.etat] || "Disponible"}
           </span>
 
           <div className="table-actions">
             <button
               type="button"
-              onClick={() => toggleStatus(table)}
+              onClick={() => toggleEtat(table)}
             >
-              {table.status === "libre" ? "Occuper" : "Libérer"}
+              {table.etat === "libre" ? "Occuper" : "Libérer"}
             </button>
 
             <button
