@@ -1,9 +1,9 @@
-import "./Feedback.css";
+import styles from "./Feedback.module.css";
 
 export default function Loader() {
   return (
-    <div className="feedback-loader" role="status" aria-live="polite">
-      <span className="feedback-loader-spinner" aria-hidden="true" />
+    <div className={styles.loader} role="status" aria-live="polite">
+      <span className={styles.spinner} aria-hidden="true" />
       <span>Loading…</span>
     </div>
   );

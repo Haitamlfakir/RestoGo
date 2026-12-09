@@ -5,6 +5,9 @@ import { addOrder, updateOrder } from "./orderSlice";
 import OrderLine from "./OrderLine";
 import { useNavigate, useParams } from "react-router-dom";
 import { fetchDishes } from "../dishes/dishesSlice";
+import styles from "./OrderBuilder.module.css";
+import shared from "../../styles/Shared.module.css";
+import { getLocalDate } from "../../utils/date";
 
 // lines = dishes of the order being built
 function linesReducer(lines, action) {
@@ -30,9 +33,6 @@ function linesReducer(lines, action) {
     if (action.type === "remove") {
         return lines.filter((l) => l.dishId !== action.dishId);
     }
-    if (action.type === "reset") {
-        return [];
-    }
     return lines;
 }
 
@@ -40,40 +40,51 @@ function OrderBuilder() {
     const {id} = useParams(); // exists only on /orders/:id/edit
     const navigate = useNavigate();
     const dispatch = useDispatch();
-    const dishes = useSelector((state) => state.dishes.list);
+    const { list: dishes, status: dishesStatus, error: dishesError } = useSelector((state) => state.dishes);
     const [lines, dispatchLine] = useReducer(linesReducer, []);
     const [tables, setTables] = useState([]);
     const [tableId, setTableId] = useState("");
     const [message, setMessage] = useState("");
 
-    async function loadData() {
-        try {
-            const tablesResponse = await api.get("/tables");
-            setTables(tablesResponse.data);
-
-            if (id) {
-                const orderResponse = await api.get("/orders/" + id);
-                dispatchLine({ type: "load", lines: orderResponse.data.lignes });
-                setTableId(orderResponse.data.tableId);
-            }
-        } catch (error) {
-            setMessage("Network error: " + error.message )
-        }
-    }
-
     useEffect(() => {
-        loadData();
+        let isActive = true;
+
+        async function loadData() {
+            try {
+                const tablesResponse = await api.get("/tables");
+                if (!isActive) return;
+                setTables(tablesResponse.data);
+
+                if (id) {
+                    const orderResponse = await api.get("/orders/" + id);
+                    if (!isActive) return;
+                    dispatchLine({ type: "load", lines: orderResponse.data.lignes });
+                    setTableId(String(orderResponse.data.tableId));
+                }
+            } catch (error) {
+                if (isActive) setMessage("Network error: " + error.message);
+            }
+        }
+
+        void loadData();
+        return () => {
+            isActive = false;
+        };
     }, [id]);
 
     useEffect(() => {
-        dispatch(fetchDishes());
-    }, [dispatch])
+        if (dishesStatus === "idle") {
+            dispatch(fetchDishes());
+        }
+    }, [dispatch, dishesStatus]);
 
     const total = useMemo(() => {
         let sum = 0;
         for (const line of lines) {
             const dish = dishes.find((d) => d.id === line.dishId);
-            sum = sum + dish.prix * line.qte;
+            if (dish) {
+                sum += (Number(dish.prix) || 0) * line.qte;
+            }
         }
         return sum;
     }, [lines, dishes])
@@ -83,7 +94,7 @@ function OrderBuilder() {
             setMessage("Please choose a table");
             return;
         }
-        if (lines.lenght === 0) {
+        if (lines.length === 0) {
             setMessage("Please add at least one dish");
             return;
         }
@@ -98,23 +109,27 @@ function OrderBuilder() {
                     lignes: lines,
                     statut: "en cours",
                     total: total,
-                    date: new Date().toISOString().slice(0, 10)
+                    date: getLocalDate()
                 }
                 await dispatch(addOrder(order)).unwrap();
                 await api.patch("/tables/" + tableId, {etat: "occupee"});
                 navigate("/orders");
             }
-        } catch {
-            setMessage("Error: " + error.message)
+        } catch (error) {
+            setMessage("Error: " + error.message);
         }
     }
 
     return (
         <div>
-            <h2>{id ? "Edit orer" + id : "New order"}</h2>
+            <h2>{id ? "Edit order " + id : "New order"}</h2>
 
             {!id && (
-                <select value={tableId} onChange={(e) => setTableId(e.target.value)}>
+                <select
+                    className={styles.tableSelect}
+                    value={tableId}
+                    onChange={(e) => setTableId(e.target.value)}
+                >
                     <option value="">Choose a table</option>
                     {tables
                         .filter((t) => t.etat === "libre")
@@ -125,29 +140,34 @@ function OrderBuilder() {
                 </select>
             )}
 
-            <h3>Menu</h3>
-            <div className="menu">
-                {dishes
+            <h3 className={styles.sectionHeading}>Menu</h3>
+            {dishesStatus === "loading" && <p>Loading menu...</p>}
+            {dishesStatus === "failed" && <p className={shared.error}>Could not load dishes: {dishesError}</p>}
+            <div className={styles.menu}>
+                {dishesStatus === "succeeded" && dishes
                     .filter((d) => d.disponible)
                     .map((d) => (
                         <div
                             key={d.id}
-                            className="dish-card"
+                            className={styles.dishCard}
                             onClick={() => dispatchLine({ type: "add", dishId: d.id})}
                         >
                             {d.image ? (
                                 <img src={d.image} alt={d.nom} />
                             ) : (
-                                <div className="no-image">No image</div>
+                                <div className={shared.noImage}>No image</div>
                             )}
                             <p>{d.nom}</p>
-                            <p className="dish-prix">{d.prix} DH</p>
+                            <p className={styles.dishPrice}>{d.prix} DH</p>
                         </div>
                     ))
                 }
             </div>
+            {dishesStatus === "succeeded" && !dishes.some((dish) => dish.disponible) && (
+                <p>No dishes are currently available.</p>
+            )}
 
-            <h3>Order</h3>
+            <h3 className={styles.sectionHeading}>Order</h3>
             {lines.map((line) => {
                 const dish = dishes.find((d) => d.id === line.dishId);
                 if (!dish) {
@@ -162,9 +182,11 @@ function OrderBuilder() {
             })}
 
             <p>Total: {total} DH</p>
-            <button onClick={handleSubmit}>Save Order</button>
-            <button onClick={() => navigate("/orders")}>Cancel</button>
-            {message && <p className="error">{message}</p>}
+            <div className={styles.actions}>
+                <button onClick={handleSubmit}>Save Order</button>
+                <button onClick={() => navigate("/orders")}>Cancel</button>
+            </div>
+            {message && <p className={shared.error}>{message}</p>}
         </div>
     )
 }

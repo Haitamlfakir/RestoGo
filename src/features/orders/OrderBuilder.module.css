@@ -1,0 +1,71 @@
+.tableSelect {
+  display: block;
+  appearance: none;
+  padding-right: 42px;
+  margin-bottom: 22px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 16 16' fill='none'%3E%3Cpath d='m4 6 4 4 4-4' stroke='%23727d76' stroke-linecap='round' stroke-linejoin='round' stroke-width='1.5'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 14px center;
+  background-size: 16px;
+}
+
+.sectionHeading {
+  margin: 26px 0 12px;
+  font-size: 22px;
+}
+
+.menu {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 160px), 1fr));
+  gap: 14px;
+  margin: 14px 0 26px;
+}
+
+.dishCard {
+  overflow: hidden;
+  padding: 9px;
+  border: 1px solid var(--color-border);
+  border-radius: 8px;
+  background: var(--color-paper);
+  box-shadow: 0 6px 18px rgb(16 42 32 / 5%);
+  cursor: pointer;
+  transition: transform 160ms ease, border-color 160ms ease;
+}
+
+.dishCard:hover {
+  transform: translateY(-2px);
+  border-color: var(--color-accent);
+}
+
+.dishCard img {
+  width: 100%;
+  height: 112px;
+  border-radius: 6px;
+  object-fit: cover;
+}
+
+.dishCard > div {
+  min-height: 112px;
+}
+
+.dishCard p {
+  margin: 8px 2px 0;
+}
+
+.dishPrice {
+  color: var(--color-primary);
+  font-weight: 750;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 16px;
+}
+
+@media (max-width: 480px) {
+  .actions button {
+    flex: 1 1 130px;
+  }
+}

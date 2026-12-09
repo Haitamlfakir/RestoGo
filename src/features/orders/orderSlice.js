@@ -1,5 +1,6 @@
 import { createAsyncThunk, createSlice } from "@reduxjs/toolkit";
 import api from "../../api/axios";
+import { getLocalDate } from "../../utils/date";
 
 // READ
 export const fetchOrders = createAsyncThunk("orders/fetch", async function () {
@@ -26,10 +27,9 @@ export const deleteOrder = createAsyncThunk("orders/delete", async function (id)
 })
 
 export const closeOrder = createAsyncThunk("orders/close", async function (order) {
-    const today = new Date().toISOString().slice(0, 10);
     const response = await api.patch("/orders/" + order.id, { 
         statut: "cloturee",
-        dateCloture: today
+        dateCloture: getLocalDate()
     });
     await api.patch("/tables/" + order.tableId, { etat: "libre" });
     return response.data;

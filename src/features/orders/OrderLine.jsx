@@ -1,7 +1,9 @@
+import styles from "./OrderLine.module.css";
+
 function OrderLine({line, dish, dispatchLine}) {
     return (
-        <div className="order-line">
-            {dish.image && <img src={dish.image} alt={dish.nom} className="line-image" />}
+        <div className={styles.line}>
+            {dish.image && <img src={dish.image} alt={dish.nom} />}
             <span>{dish.nom} - {dish.prix} DH</span>
 
             <button onClick={() => dispatchLine({type: "decrease", dishId: line.dishId})}>-</button>

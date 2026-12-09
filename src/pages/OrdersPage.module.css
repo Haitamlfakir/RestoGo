@@ -1,0 +1,69 @@
+.ordersGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr));
+  gap: 16px;
+}
+
+.orderCard {
+  padding: 18px;
+  border: 1px solid var(--color-border);
+  border-radius: 9px;
+  background: var(--color-paper);
+  box-shadow: var(--shadow-card);
+  transition: transform 160ms ease, box-shadow 160ms ease;
+}
+
+.orderCard:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 16px 34px rgb(16 42 32 / 11%);
+}
+
+.orderTop,
+.orderBottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.orderTop {
+  margin-bottom: 17px;
+}
+
+.orderTable {
+  color: var(--color-primary);
+  font-family: inherit;
+  font-size: 20px;
+  font-weight: 700;
+}
+
+.orderInfo {
+  margin: 4px 0;
+  color: var(--color-muted);
+  font-size: 14px;
+}
+
+.orderBottom {
+  margin-top: 17px;
+  padding-top: 14px;
+  border-top: 1px solid var(--color-border);
+}
+
+.orderTotal {
+  font-size: 18px;
+  font-weight: 750;
+}
+
+.detailsLink {
+  padding: 8px 12px;
+  border-radius: 6px;
+  background: rgb(40 91 63 / 10%);
+  color: var(--color-primary-hover);
+  font-size: 13px;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.detailsLink:hover {
+  background: rgb(40 91 63 / 18%);
+}

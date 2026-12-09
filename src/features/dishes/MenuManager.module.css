@@ -1,0 +1,24 @@
+.categoryList {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 20px;
+}
+
+.categoryButton {
+  border-color: var(--color-border);
+  background: var(--color-paper);
+  color: var(--color-muted);
+}
+
+.categoryActive {
+  border-color: var(--color-night);
+  background: var(--color-night);
+  color: white;
+}
+
+.manageGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 230px), 1fr));
+  gap: 16px;
+}

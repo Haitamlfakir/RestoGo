@@ -1,5 +1,12 @@
+import styles from "./NotFoundPage.module.css";
+
 function NotFoundPage() {
-    return <h2>404 - Page not found</h2>
+    return (
+        <main className={styles.notFound}>
+            <h1>404</h1>
+            <p>Page not found</p>
+        </main>
+    );
 }
 
 export default NotFoundPage

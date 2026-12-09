@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
 
 import {
@@ -7,31 +7,34 @@ import {
   updateTable,
   deleteTable,
 } from "./tablesSlice";
+import styles from "./TableGrid.module.css";
+import shared from "../../styles/Shared.module.css";
 
 function TableGrid() {
   const dispatch = useDispatch();
 
   const tables = useSelector((state) => state.tables.list);
-  const etat = useSelector((state) => state.tables.etat);
+  const status = useSelector((state) => state.tables.status);
   const error = useSelector((state) => state.tables.error);
 
   const [showForm, setShowForm] = useState(false);
   const [numero, setNumero] = useState("");
   const [places, setPlaces] = useState("");
+  const [actionError, setActionError] = useState("");
   useEffect(() => {
     dispatch(fetchTables());
   }, [dispatch]);
 
   const etatClasses = {
     libre: "available",
-    occupée: "occupied",
+    occupee: "occupied",
     reserved: "reserved",
   };
 
   const etatLabels = {
-    libre: "Disponible",
-    occupée: "Occupée",
-    reserved: "Réservée",
+    libre: "Available",
+    occupee: "Occupied",
+    reserved: "Reserved",
   };
 
   function toggleEtat(table) {
@@ -47,12 +50,13 @@ function TableGrid() {
   }
 
   function removeTable(id) {
-    if (window.confirm("Êtes-vous sûr de vouloir supprimer cette table ?")) {
+    if (window.confirm("Are you sure you want to delete this table?")) {
       dispatch(deleteTable(id));
     }
   }
 async function handleAddTable(e) {
     e.preventDefault();
+    setActionError("");
 
     try {
       await dispatch(
@@ -69,27 +73,27 @@ async function handleAddTable(e) {
       setPlaces("");
       setShowForm(false);
     } catch (error) {
-      console.error("Erreur lors de l'ajout :", error);
+      setActionError("Could not add table: " + error.message);
     }
   }
   return (
      <div>
-      <h2>Gestion des tables</h2>
+      <h2>Table management</h2>
 
       <button
         type="button"
         onClick={() => setShowForm(!showForm)}
       >
-        + Ajouter une table
+        + Add a table
       </button>
 
       {showForm && (
-        <form onSubmit={handleAddTable}>
-          <h3>Nouvelle table</h3>
+        <form className={styles.tableForm} onSubmit={handleAddTable}>
+          <h3>New table</h3>
 
           <input
             type="number"
-            placeholder="Numéro de table"
+            placeholder="Table number"
             value={numero}
             onChange={(e) => setNumero(e.target.value)}
             required
@@ -98,62 +102,61 @@ async function handleAddTable(e) {
 
           <input
             type="number"
-            placeholder="Nombre de places"
+            placeholder="Number of seats"
             value={places}
             onChange={(e) => setPlaces(e.target.value)}
             required
             min="1"
           />
 
-          <button type="submit">Ajouter</button>
+          <button type="submit">Add table</button>
 
           <button
             type="button"
             onClick={() => setShowForm(false)}
           >
-            Annuler
+            Cancel
           </button>
         </form>
       )}
 
-      {etat === "loading" && <p>Chargement des tables...</p>}
+      {status === "loading" && <p>Loading tables...</p>}
 
-      {etat === "failed" && <p>Erreur : {error}</p>}
+      {error && <p className={shared.error}>Error: {error}</p>}
+      {actionError && <p className={shared.error}>{actionError}</p>}
 
-      {etat === "succeeded" && tables.length === 0 && (
-        <p>Aucune table disponible.</p>
+      {status === "succeeded" && tables.length === 0 && (
+        <p>No tables yet.</p>
       )}
-       <div className="table-grid">
+       <div className={styles.tableGrid}>
       {tables.map((table) => (
         <div
           key={table.id}
-          className={`table-card ${
-            etatClasses[table.etat] || "available"
-          }`}
+          className={`${styles.tableCard} ${styles[etatClasses[table.etat] || "available"]}`}
         >
           <h3>Table {table.numero || table.id}</h3>
 
           <p>
-            Places : {table.places || table.capacity || 0}
+            Seats: {table.places || table.capacity || 0}
           </p>
 
           <span>
-            {etatLabels[table.etat] || "Disponible"}
+            {etatLabels[table.etat] || "Available"}
           </span>
 
-          <div className="table-actions">
+          <div className={styles.tableActions}>
             <button
               type="button"
               onClick={() => toggleEtat(table)}
             >
-              {table.etat === "libre" ? "Occuper" : "Libérer"}
+              {table.etat === "libre" ? "Occupy" : "Free"}
             </button>
 
             <button
               type="button"
               onClick={() => removeTable(table.id)}
             >
-              Supprimer
+              Delete
             </button>
           </div>
         </div>

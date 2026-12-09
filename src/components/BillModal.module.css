@@ -1,0 +1,40 @@
+.bill {
+  width: min(100%, 520px);
+  margin: 24px auto;
+  padding: 24px;
+  border: 1px solid var(--color-border);
+  border-top: 4px solid var(--color-primary);
+  border-radius: 9px;
+  background: var(--color-paper);
+  box-shadow: 0 20px 55px rgb(16 42 32 / 14%);
+}
+
+.bill h2 {
+  margin-bottom: 18px;
+}
+
+.bill p {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 8px 0;
+  border-bottom: 1px dashed var(--color-border);
+}
+
+.total {
+  margin: 18px 0;
+  color: var(--color-primary);
+  font-family: inherit;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.actions button + button {
+  border-color: var(--color-border);
+  background: var(--color-paper);
+  color: var(--color-ink);
+}

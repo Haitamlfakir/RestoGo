@@ -239,6 +239,56 @@
       "total": 143,
       "date": "2026-12-06",
       "id": 1
+    },
+    {
+      "tableId": 1,
+      "lignes": [
+        {
+          "dishId": 1,
+          "qte": 1,
+          "remarque": ""
+        },
+        {
+          "dishId": 9,
+          "qte": 1,
+          "remarque": ""
+        }
+      ],
+      "statut": "cloturee",
+      "total": 90,
+      "date": "2026-12-09",
+      "id": 2,
+      "dateCloture": "2026-12-09"
+    },
+    {
+      "tableId": 1,
+      "lignes": [
+        {
+          "dishId": 6,
+          "qte": 1,
+          "remarque": ""
+        }
+      ],
+      "statut": "cloturee",
+      "total": 55,
+      "date": "2026-12-09",
+      "id": 3,
+      "dateCloture": "2026-12-09"
+    },
+    {
+      "tableId": 2,
+      "lignes": [
+        {
+          "dishId": 7,
+          "qte": 1,
+          "remarque": ""
+        }
+      ],
+      "statut": "cloturee",
+      "total": 80,
+      "date": "2026-12-09",
+      "id": 4,
+      "dateCloture": "2026-12-09"
     }
   ]
 }

@@ -4,16 +4,8 @@ import api from "../../api/axios";
 import ErrorMessage from "../../components/ErrorMessage";
 import Loader from "../../components/Loader";
 import { fetchOrders } from "../orders/orderSlice";
-import "./DailyReport.css";
-
-function getLocalDate() {
-  const today = new Date();
-  const year = today.getFullYear();
-  const month = String(today.getMonth() + 1).padStart(2, "0");
-  const day = String(today.getDate()).padStart(2, "0");
-
-  return `${year}-${month}-${day}`;
-}
+import styles from "./DailyReport.module.css";
+import { getLocalDate } from "../../utils/date";
 
 function formatCurrency(value) {
   return `${new Intl.NumberFormat(undefined, {
@@ -51,7 +43,9 @@ export default function DailyReport() {
 
   const report = useMemo(() => {
     const closedOrders = orders.filter(
-      (order) => order.date === selectedDate && order.statut === "cloturee",
+      (order) =>
+        order.statut === "cloturee" &&
+        (order.dateCloture || order.date) === selectedDate,
     );
     const revenue = closedOrders.reduce(
       (total, order) => total + (Number(order.total) || 0),
@@ -83,8 +77,8 @@ export default function DailyReport() {
   if (error) return <ErrorMessage error={error} />;
 
   return (
-    <section className="daily-report" aria-label="Daily sales report">
-      <div className="daily-report-toolbar">
+    <section className={styles.report} aria-label="Daily sales report">
+      <div className={styles.toolbar}>
         <label htmlFor="daily-report-date">Report date</label>
         <input
           id="daily-report-date"
@@ -94,28 +88,28 @@ export default function DailyReport() {
         />
       </div>
 
-      <div className="daily-report-metrics">
-        <article className="daily-report-metric">
+      <div className={styles.metrics}>
+        <article className={styles.metric}>
           <h2>Revenue</h2>
           <p>{formatCurrency(report.revenue)}</p>
         </article>
-        <article className="daily-report-metric">
+        <article className={styles.metric}>
           <h2>Closed orders</h2>
           <p>{report.closedOrders.length}</p>
         </article>
-        <article className="daily-report-metric">
+        <article className={styles.metric}>
           <h2>Average order</h2>
           <p>{formatCurrency(report.averageOrder)}</p>
         </article>
       </div>
 
-      <div className="daily-report-orders">
+      <div className={styles.orders}>
         <h2>Closed orders</h2>
         {report.closedOrders.length === 0 ? (
-          <p className="daily-report-empty">No closed orders for this date.</p>
+          <p className={styles.empty}>No closed orders for this date.</p>
         ) : (
-          <div className="daily-report-table-wrapper">
-            <table className="daily-report-table">
+          <div className={styles.tableWrapper}>
+            <table className={styles.table}>
               <thead>
                 <tr>
                   <th scope="col">Order</th>
@@ -137,15 +131,15 @@ export default function DailyReport() {
         )}
       </div>
 
-      <div className="daily-report-orders">
+      <div className={styles.orders}>
         <h2>Best-selling dishes</h2>
         {dishesError ? (
           <ErrorMessage error={dishesError} />
         ) : report.bestSellingDishes.length === 0 ? (
-          <p className="daily-report-empty">No dish sales for this date.</p>
+          <p className={styles.empty}>No dish sales for this date.</p>
         ) : (
-          <div className="daily-report-table-wrapper">
-            <table className="daily-report-table">
+          <div className={styles.tableWrapper}>
+            <table className={styles.table}>
               <thead>
                 <tr>
                   <th scope="col">Dish</th>

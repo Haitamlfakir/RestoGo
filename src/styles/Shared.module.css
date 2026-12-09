@@ -1,0 +1,62 @@
+.pageHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.pageHeader h1,
+.pageHeader h2 {
+  margin: 0;
+}
+
+.error {
+  color: var(--color-primary-hover);
+  font-weight: 650;
+}
+
+.empty {
+  padding: 28px;
+  border: 1px dashed var(--color-border);
+  border-radius: 8px;
+  background: rgb(255 255 255 / 80%);
+  color: var(--color-muted);
+  text-align: center;
+}
+
+.noImage {
+  display: grid;
+  min-height: 110px;
+  place-items: center;
+  border-radius: 7px;
+  background: linear-gradient(135deg, #eaeeea, #e1e7e1);
+  color: var(--color-muted);
+  font-size: 13px;
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 5px 10px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.badgeReady {
+  background: #e4f0e7;
+  color: #2f6848;
+}
+
+.badgeProgress {
+  background: rgb(215 243 106 / 27%);
+  color: #536323;
+}
+
+@media (max-width: 620px) {
+  .pageHeader {
+    align-items: flex-start;
+  }
+}

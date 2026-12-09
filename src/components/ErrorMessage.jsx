@@ -1,9 +1,9 @@
-import "./Feedback.css";
+import styles from "./Feedback.module.css";
 
 export default function ErrorMessage({ error }) {
   return (
-    <div className="feedback-error" role="alert">
-      <span className="feedback-error-icon" aria-hidden="true">!</span>
+    <div className={styles.error} role="alert">
+      <span className={styles.errorIcon} aria-hidden="true">!</span>
       <p>{error}</p>
     </div>
   );
