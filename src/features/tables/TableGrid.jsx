@@ -47,7 +47,9 @@ function TableGrid() {
   }
 
   function removeTable(id) {
-    dispatch(deleteTable(id));
+    if (window.confirm("Êtes-vous sûr de vouloir supprimer cette table ?")) {
+      dispatch(deleteTable(id));
+    }
   }
 async function handleAddTable(e) {
     e.preventDefault();
