@@ -5,7 +5,7 @@ import ErrorMessage from "../../components/ErrorMessage";
 import Loader from "../../components/Loader";
 import { updateOrder } from "../orders/orderSlice";
 import { usePolling } from "../../hooks/usePolling";
-import "./KitchenScreen.css";
+import styles from "./KitchenScreen.module.css";
 
 export default function KitchenScreen() {
   const dispatch = useDispatch();
@@ -51,11 +51,11 @@ export default function KitchenScreen() {
   if (dishesError) return <ErrorMessage error={dishesError} />;
 
   return (
-    <section className="kitchen-queue" aria-label="Kitchen order queue">
-      <div className="kitchen-queue-heading">
+    <section className={styles.queue} aria-label="Kitchen order queue">
+      <div className={styles.queueHeading}>
         <h2>Active orders</h2>
         <span
-          className="kitchen-order-count"
+          className={styles.orderCount}
           aria-label={`${kitchenOrders.length} active orders`}
         >
           {kitchenOrders.length}
@@ -65,39 +65,39 @@ export default function KitchenScreen() {
       {actionError && <ErrorMessage error={actionError} />}
 
       {kitchenOrders.length === 0 ? (
-        <div className="kitchen-empty-state">
-          <span className="kitchen-empty-icon" aria-hidden="true">
+        <div className={styles.emptyState}>
+          <span className={styles.emptyIcon} aria-hidden="true">
             ✓
           </span>
           <h3>All caught up</h3>
           <p>New orders will appear here automatically.</p>
         </div>
       ) : (
-        <div className="kitchen-order-list">
+        <div className={styles.orderList}>
           {kitchenOrders.map((order) => (
-            <article className="kitchen-order-card" key={order.id}>
-              <header className="kitchen-order-header">
+            <article className={styles.orderCard} key={order.id}>
+              <header className={styles.orderHeader}>
                 <div>
-                  <p className="kitchen-order-eyebrow">Order #{order.id}</p>
+                  <p className={styles.eyebrow}>Order #{order.id}</p>
                   <h3>Table {order.tableId}</h3>
                 </div>
-                <span className="kitchen-order-status">In preparation</span>
+                <span className={styles.status}>In preparation</span>
               </header>
 
-              <ul className="kitchen-item-list">
+              <ul className={styles.itemList}>
                 {order.lignes.map((line) => {
                   const dish = dishes.find((item) => item.id === line.dishId);
 
                   return (
-                    <li className="kitchen-item" key={line.dishId}>
-                      <div className="kitchen-item-main">
-                        <span className="kitchen-item-quantity">
+                    <li className={styles.item} key={line.dishId}>
+                      <div className={styles.itemMain}>
+                        <span className={styles.quantity}>
                           {line.qte}×
                         </span>
                         <span>{dish ? dish.nom : `Dish #${line.dishId}`}</span>
                       </div>
                       {line.remarque && (
-                        <p className="kitchen-item-note">
+                        <p className={styles.itemNote}>
                           Note: {line.remarque}
                         </p>
                       )}
@@ -106,10 +106,10 @@ export default function KitchenScreen() {
                 })}
               </ul>
 
-              <footer className="kitchen-order-footer">
+              <footer className={styles.orderFooter}>
                 {order.date && <time dateTime={order.date}>{order.date}</time>}
                 <button
-                  className="kitchen-ready-button"
+                  className={styles.readyButton}
                   type="button"
                   disabled={updatingOrderId === order.id}
                   onClick={() => handleMarkReady(order)}

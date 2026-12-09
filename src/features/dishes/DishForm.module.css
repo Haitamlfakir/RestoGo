@@ -1,0 +1,43 @@
+.form {
+  display: grid;
+  gap: 11px;
+  width: min(100%, 460px);
+  margin-bottom: 24px;
+  padding: 20px;
+  border: 1px solid var(--color-border);
+  border-radius: 9px;
+  background: var(--color-paper);
+  box-shadow: var(--shadow-card);
+}
+
+.form h3 {
+  margin: 0 0 3px;
+}
+
+.form label {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  color: var(--color-muted);
+  font-size: 14px;
+}
+
+.form label input {
+  min-height: 0;
+  width: 17px;
+  height: 17px;
+  accent-color: var(--color-olive);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.actions button + button {
+  border-color: var(--color-border);
+  background: var(--color-paper);
+  color: var(--color-ink);
+}
+

@@ -1,0 +1,17 @@
+.notFound {
+  display: grid;
+  min-height: 45vh;
+  place-content: center;
+  text-align: center;
+}
+
+.notFound h1 {
+  margin: 0 0 8px;
+  color: var(--color-primary);
+  font-size: clamp(42px, 8vw, 72px);
+}
+
+.notFound p {
+  margin: 0;
+  color: var(--color-muted);
+}

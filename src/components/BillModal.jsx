@@ -1,23 +1,20 @@
 import { useEffect, useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
-import api from "../api/axios";
 import { closeOrder } from "../features/orders/orderSlice";
 import { fetchDishes } from "../features/dishes/dishesSlice";
+import styles from "./BillModal.module.css";
+import shared from "../styles/Shared.module.css";
 
 function BillModal({order, onClose}) {
     const dispatch = useDispatch();
-    const dishes = useSelector((state) => state.dishes.list);
+    const { list: dishes, status: dishesStatus, error: dishesError } = useSelector((state) => state.dishes);
     const [message, setMessage] = useState("");
 
     useEffect(() => {
-        api.get("/dishes")
-            .then((response) => setDishes(response.data))
-            .catch((error) => setMessage("Network error: " + error.message));
-    }, []);
-
-    useEffect(() => {
-        dispatch(fetchDishes());
-    }, [dispatch])
+        if (dishesStatus === "idle") {
+            dispatch(fetchDishes());
+        }
+    }, [dispatch, dishesStatus]);
 
     async function handlePay() {
         try {
@@ -29,26 +26,34 @@ function BillModal({order, onClose}) {
     }
 
     return (
-        <div style={{ border: "1px solid black", padding: "10px"}}>
+        <section className={styles.bill}>
             <h2>Bill - Table {order.tableId}</h2>
 
-            {order.lignes.map((line) => {
-                const dish = dishes.find((d) => d.id === line.dishId);
-                if (!dish) {
-                    return <p key={line.dishId}>Dish not found</p>
-                }
-                return (
-                    <p key={line.dishId}>
-                        {line.qte} X {dish.nom} = {line.qte * dish.prix} DH
-                    </p>
-                )
-            })}
+            {dishesStatus === "failed" ? (
+                <p className={shared.error}>Could not load dishes: {dishesError}</p>
+            ) : dishes.length === 0 && dishesStatus !== "succeeded" ? (
+                <p>Loading bill items...</p>
+            ) : (
+                order.lignes.map((line) => {
+                    const dish = dishes.find((item) => item.id === line.dishId);
+                    if (!dish) {
+                        return <p key={line.dishId}>Dish not found</p>;
+                    }
+                    return (
+                        <p key={line.dishId}>
+                            {line.qte} X {dish.nom} = {line.qte * dish.prix} DH
+                        </p>
+                    );
+                })
+            )}
 
-            <h3>Total: {order.total} DH</h3>
-            <button onClick={handlePay}>Pay and close</button>
-            <button onClick={onClose}>Cancel</button>
-            {message && <p>{message}</p>}
-        </div>
+            <h3 className={styles.total}>Total: {order.total} DH</h3>
+            <div className={styles.actions}>
+                <button onClick={handlePay}>Pay and close</button>
+                <button onClick={onClose}>Cancel</button>
+            </div>
+            {message && <p className={shared.error}>{message}</p>}
+        </section>
     )
 }
 

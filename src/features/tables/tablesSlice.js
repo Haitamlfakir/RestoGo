@@ -7,7 +7,7 @@ export const fetchTables = createAsyncThunk("tables/fetch", async function () {
 });
 
 export const addTable = createAsyncThunk("tables/add", async function (table) {
-    const response = await api.post("/tables", { status: "libre", ...table });
+    const response = await api.post("/tables", table);
     return response.data;
 });
 

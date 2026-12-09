@@ -1,0 +1,236 @@
+.sidebar {
+  position: sticky;
+  top: 0;
+  display: flex;
+  width: 252px;
+  height: 100vh;
+  min-height: 640px;
+  flex-direction: column;
+  padding: 28px 17px 20px;
+  background:
+    radial-gradient(ellipse at 0% 100%, rgb(215 243 106 / 6%), transparent 50%),
+    var(--color-night);
+  color: #f3f5ef;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 0 7px;
+  color: #f3f5ef;
+  text-decoration: none;
+}
+
+.brandMark {
+  display: grid;
+  width: 43px;
+  height: 43px;
+  flex: 0 0 43px;
+  place-items: center;
+  border-radius: 12px;
+  background: var(--color-accent);
+  color: var(--color-night);
+}
+
+.brandMark svg {
+  width: 31px;
+  height: 31px;
+}
+
+.brandWords {
+  display: grid;
+  gap: 1px;
+}
+
+.brandName {
+  font-family: "Space Grotesk", sans-serif;
+  font-size: 22px;
+  font-weight: 700;
+  letter-spacing: -1.2px;
+  line-height: 1;
+}
+
+.brandName > span {
+  color: var(--color-accent);
+}
+
+.brandNote {
+  margin-top: 5px;
+  color: #929d95;
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 0.16em;
+}
+
+.sectionLabel {
+  margin: 55px 11px 12px;
+  color: #7e8b82;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.links {
+  display: grid;
+  gap: 5px;
+}
+
+.link {
+  position: relative;
+  display: flex;
+  min-height: 48px;
+  align-items: center;
+  gap: 12px;
+  padding: 0 12px;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  color: #b7c0b9;
+  font-size: 13px;
+  font-weight: 700;
+  text-decoration: none;
+  transition: background-color 140ms ease, color 140ms ease, border-color 140ms ease;
+}
+
+.link:hover {
+  background: rgb(255 255 255 / 5%);
+  color: white;
+}
+
+.link.active {
+  border-color: rgb(215 243 106 / 13%);
+  background: var(--color-night-soft);
+  color: white;
+}
+
+.link.active::before {
+  position: absolute;
+  top: 10px;
+  bottom: 10px;
+  left: -18px;
+  width: 3px;
+  border-radius: 0 3px 3px 0;
+  background: var(--color-accent);
+  content: "";
+}
+
+.linkIcon {
+  display: grid;
+  width: 21px;
+  height: 21px;
+  place-items: center;
+  color: #a4afa6;
+}
+
+.linkIcon svg {
+  width: 20px;
+  height: 20px;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 1.65;
+}
+
+.link.active .linkIcon {
+  color: var(--color-accent);
+}
+
+.linkArrow {
+  margin-left: auto;
+  color: #8e9b91;
+  font-size: 12px;
+  opacity: 0;
+  transition: opacity 140ms ease;
+}
+
+.link:hover .linkArrow,
+.link.active .linkArrow {
+  opacity: 1;
+}
+
+@media (max-width: 980px) and (min-width: 721px) {
+  .sidebar {
+    width: 218px;
+    padding-inline: 13px;
+  }
+
+  .link {
+    gap: 9px;
+    padding-inline: 9px;
+  }
+}
+
+@media (max-width: 720px) {
+  .sidebar {
+    position: relative;
+    z-index: 3;
+    width: 100%;
+    height: auto;
+    min-height: 0;
+    padding: 14px 18px 10px;
+  }
+
+  .brand {
+    padding: 0;
+  }
+
+  .brandMark {
+    width: 37px;
+    height: 37px;
+    flex-basis: 37px;
+    border-radius: 10px;
+  }
+
+  .brandMark svg {
+    width: 27px;
+    height: 27px;
+  }
+
+  .brandName {
+    font-size: 19px;
+  }
+
+  .brandNote,
+  .sectionLabel,
+  .linkArrow {
+    display: none;
+  }
+
+  .links {
+    display: flex;
+    overflow-x: auto;
+    gap: 6px;
+    margin-top: 14px;
+    padding: 0 0 2px;
+    scrollbar-width: none;
+  }
+
+  .links::-webkit-scrollbar {
+    display: none;
+  }
+
+  .link {
+    min-height: 39px;
+    flex: 0 0 auto;
+    gap: 7px;
+    padding: 0 10px;
+    font-size: 12px;
+  }
+
+  .link.active::before {
+    top: auto;
+    right: 10px;
+    bottom: -3px;
+    left: 10px;
+    width: auto;
+    height: 3px;
+    border-radius: 3px 3px 0 0;
+  }
+
+  .linkIcon,
+  .linkIcon svg {
+    width: 17px;
+    height: 17px;
+  }
+}
