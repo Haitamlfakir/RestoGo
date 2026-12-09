@@ -9,8 +9,8 @@ Projet de synthèse du module React JS - ISTA Temara.
 | Membre | Responsabilité |
 |---|---|
 | Haitam | Intégration API (Axios) et commandes : `ordersSlice`, `OrderBuilder`, `OrderLine`, `BillModal`, `closeOrder` |
-| Alae | Carte : `dishesSlice`, `MenuManager`, `DishCard`, `DishForm` |
-| Salmane | Tables, écran cuisine et rapport : `tablesSlice`, `TableGrid`, `KitchenScreen`, `DailyReport` |
+| Alae | Carte : `dishesSlice`, `MenuManager`,`tablesSlice`, `MenuManager` , `DishCard`, `DishForm`, `TableGrid` |
+| Salmane | Tables, écran cuisine et rapport : `Navbar`, `Loader` ,`KitchenScreen`, `DailyReport`, `ErrorMessage` |
 
 ## Fonctionnalités
 
