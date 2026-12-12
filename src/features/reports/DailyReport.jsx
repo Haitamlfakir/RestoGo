@@ -1,8 +1,8 @@
 import { useEffect, useMemo, useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
-import api from "../../api/axios";
 import ErrorMessage from "../../components/ErrorMessage";
 import Loader from "../../components/Loader";
+import { fetchDishes } from "../dishes/dishesSlice";
 import { fetchOrders } from "../orders/orderSlice";
 import styles from "./DailyReport.module.css";
 import { getLocalDate } from "../../utils/date";
@@ -16,30 +16,22 @@ function formatCurrency(value) {
 export default function DailyReport() {
   const dispatch = useDispatch();
   const { list: orders, status, error } = useSelector((state) => state.orders);
+  const {
+    list: dishes,
+    status: dishesStatus,
+    error: dishesError,
+  } = useSelector((state) => state.dishes);
   const [selectedDate, setSelectedDate] = useState(getLocalDate);
-  const [dishes, setDishes] = useState([]);
-  const [dishesError, setDishesError] = useState("");
 
   useEffect(() => {
     dispatch(fetchOrders());
   }, [dispatch]);
 
   useEffect(() => {
-    let isMounted = true;
-
-    api
-      .get("/dishes")
-      .then((response) => {
-        if (isMounted) setDishes(response.data);
-      })
-      .catch((requestError) => {
-        if (isMounted) setDishesError(requestError.message);
-      });
-
-    return () => {
-      isMounted = false;
-    };
-  }, []);
+    if (dishesStatus === "idle") {
+      dispatch(fetchDishes());
+    }
+  }, [dispatch, dishesStatus]);
 
   const report = useMemo(() => {
     const closedOrders = orders.filter(
