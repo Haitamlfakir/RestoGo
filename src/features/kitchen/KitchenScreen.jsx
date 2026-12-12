@@ -1,8 +1,8 @@
 import { useEffect, useState } from "react";
-import { useDispatch } from "react-redux";
-import api from "../../api/axios";
+import { useDispatch, useSelector } from "react-redux";
 import ErrorMessage from "../../components/ErrorMessage";
 import Loader from "../../components/Loader";
+import { fetchDishes } from "../dishes/dishesSlice";
 import { updateOrder } from "../orders/orderSlice";
 import { usePolling } from "../../hooks/usePolling";
 import styles from "./KitchenScreen.module.css";
@@ -10,28 +10,20 @@ import styles from "./KitchenScreen.module.css";
 export default function KitchenScreen() {
   const dispatch = useDispatch();
   const { orders, status, error } = usePolling();
-  const [dishes, setDishes] = useState([]);
-  const [dishesError, setDishesError] = useState("");
+  const {
+    list: dishes,
+    status: dishesStatus,
+    error: dishesError,
+  } = useSelector((state) => state.dishes);
   const [updatingOrderId, setUpdatingOrderId] = useState(null);
   const [actionError, setActionError] = useState("");
   const kitchenOrders = orders.filter((order) => order.statut === "en cours");
 
   useEffect(() => {
-    let isMounted = true;
-
-    api
-      .get("/dishes")
-      .then((response) => {
-        if (isMounted) setDishes(response.data);
-      })
-      .catch((requestError) => {
-        if (isMounted) setDishesError(requestError.message);
-      });
-
-    return () => {
-      isMounted = false;
-    };
-  }, []);
+    if (dishesStatus === "idle") {
+      dispatch(fetchDishes());
+    }
+  }, [dispatch, dishesStatus]);
 
   async function handleMarkReady(order) {
     setUpdatingOrderId(order.id);
@@ -91,15 +83,11 @@ export default function KitchenScreen() {
                   return (
                     <li className={styles.item} key={line.dishId}>
                       <div className={styles.itemMain}>
-                        <span className={styles.quantity}>
-                          {line.qte}×
-                        </span>
+                        <span className={styles.quantity}>{line.qte}×</span>
                         <span>{dish ? dish.nom : `Dish #${line.dishId}`}</span>
                       </div>
                       {line.remarque && (
-                        <p className={styles.itemNote}>
-                          Note: {line.remarque}
-                        </p>
+                        <p className={styles.itemNote}>Note: {line.remarque}</p>
                       )}
                     </li>
                   );
@@ -114,7 +102,7 @@ export default function KitchenScreen() {
                   disabled={updatingOrderId === order.id}
                   onClick={() => handleMarkReady(order)}
                 >
-                  {updatingOrderId === order.id ? "Updating…" : "Mark ready"}
+                  {updatingOrderId === order.id ? "Updating..." : "Mark ready"}
                 </button>
               </footer>
             </article>
