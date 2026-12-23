@@ -28,7 +28,8 @@
 }
 
 .line button {
-  min-width: 40px;
+  min-width: 44px;
+  min-height: 44px;
   padding-inline: 12px;
 }
 

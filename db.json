@@ -158,7 +158,7 @@
       "id": 1,
       "numero": 1,
       "places": 2,
-      "etat": "libre"
+      "etat": "occupee"
     },
     {
       "id": 2,
@@ -170,7 +170,7 @@
       "id": 3,
       "numero": 3,
       "places": 4,
-      "etat": "libre"
+      "etat": "occupee"
     },
     {
       "id": 4,
@@ -208,6 +208,12 @@
       "places": 1,
       "etat": "libre",
       "id": 9
+    },
+    {
+      "numero": 10,
+      "places": 3,
+      "etat": "libre",
+      "id": 10
     }
   ],
   "orders": [
@@ -289,6 +295,159 @@
       "date": "2026-12-09",
       "id": 4,
       "dateCloture": "2026-12-09"
+    },
+    {
+      "tableId": 9,
+      "lignes": [
+        {
+          "dishId": 2,
+          "qte": 1,
+          "remarque": ""
+        },
+        {
+          "dishId": 3,
+          "qte": 1,
+          "remarque": ""
+        }
+      ],
+      "statut": "cloturee",
+      "total": 50,
+      "date": "2026-12-23",
+      "id": 5,
+      "dateCloture": "2026-12-23"
+    },
+    {
+      "tableId": 1,
+      "lignes": [
+        {
+          "dishId": 7,
+          "qte": 1,
+          "remarque": ""
+        }
+      ],
+      "statut": "cloturee",
+      "total": 80,
+      "date": "2026-12-23",
+      "id": 6,
+      "dateCloture": "2026-12-23"
+    },
+    {
+      "tableId": 9,
+      "lignes": [
+        {
+          "dishId": 16,
+          "qte": 1,
+          "remarque": ""
+        },
+        {
+          "dishId": 18,
+          "qte": 1,
+          "remarque": ""
+        }
+      ],
+      "statut": "cloturee",
+      "total": 18,
+      "date": "2026-12-23",
+      "id": 7,
+      "dateCloture": "2026-12-23"
+    },
+    {
+      "tableId": 2,
+      "lignes": [
+        {
+          "dishId": 8,
+          "qte": 1,
+          "remarque": ""
+        },
+        {
+          "dishId": 13,
+          "qte": 1,
+          "remarque": ""
+        }
+      ],
+      "statut": "cloturee",
+      "total": 90,
+      "date": "2026-12-23",
+      "id": 8,
+      "dateCloture": "2026-12-23"
+    },
+    {
+      "tableId": 10,
+      "lignes": [
+        {
+          "dishId": 14,
+          "qte": 1,
+          "remarque": ""
+        },
+        {
+          "dishId": 3,
+          "qte": 1,
+          "remarque": ""
+        }
+      ],
+      "statut": "cloturee",
+      "total": 40,
+      "date": "2026-12-23",
+      "id": 9,
+      "dateCloture": "2026-12-23"
+    },
+    {
+      "tableId": 9,
+      "lignes": [
+        {
+          "dishId": 19,
+          "qte": 1,
+          "remarque": ""
+        }
+      ],
+      "statut": "cloturee",
+      "total": 20,
+      "date": "2026-12-23",
+      "id": 10,
+      "dateCloture": "2026-12-23"
+    },
+    {
+      "tableId": 1,
+      "lignes": [
+        {
+          "dishId": 1,
+          "qte": 1,
+          "remarque": ""
+        },
+        {
+          "dishId": 9,
+          "qte": 1,
+          "remarque": ""
+        }
+      ],
+      "statut": "prete",
+      "total": 90,
+      "date": "2026-12-23",
+      "id": 11
+    },
+    {
+      "tableId": 3,
+      "lignes": [
+        {
+          "dishId": 11,
+          "qte": 2,
+          "remarque": ""
+        },
+        {
+          "dishId": 13,
+          "qte": 2,
+          "remarque": ""
+        },
+        {
+          "dishId": 15,
+          "qte": 2,
+          "remarque": ""
+        }
+      ],
+      "statut": "en cours",
+      "total": 120,
+      "date": "2026-12-23",
+      "id": 12
     }
   ]
 }

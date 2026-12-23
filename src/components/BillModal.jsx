@@ -49,6 +49,13 @@ function BillModal({order, onClose}) {
 
             <h3 className={styles.total}>Total: {order.total} DH</h3>
             <div className={styles.actions}>
+                <button
+                    type="button"
+                    onClick={() => window.print()}
+                    disabled={dishesStatus !== "succeeded"}
+                >
+                    Print ticket
+                </button>
                 <button onClick={handlePay}>Pay and close</button>
                 <button onClick={onClose}>Cancel</button>
             </div>
