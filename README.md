@@ -1,138 +1,197 @@
-# RestoGo - Gestion des commandes d'un restaurant
+# RestoGo
 
-Application React pour gérer la carte d'un restaurant, les tables, la prise de commande, l'addition et le suivi de la cuisine.
+Application web de gestion des commandes d'un restaurant, réalisée avec React pour le projet de synthèse du module React JS — ISTA Temara.
 
-Projet de synthèse du module React JS - ISTA Temara.
+Les principales pages et fonctionnalités sont implémentées dans `HomePage.jsx`, `OrdersPage.jsx`, `OrderBuilder.jsx`, `OrderDetailPage.jsx`, `MenuManager.jsx`, `TableGrid.jsx`, `KitchenPage.jsx` et `ReportsPage.jsx`.
 
-## Équipe
+## Captures d'écran
 
-| Membre | Responsabilité |
+| `home.png` | `tables.png` |
 |---|---|
-| Haitam | Intégration API (Axios) et commandes : `ordersSlice`, `OrderBuilder`, `OrderLine`, `BillModal`, `closeOrder` |
-| Alae | Carte : `dishesSlice`, `MenuManager`,`tablesSlice`, `MenuManager` , `DishCard`, `DishForm`, `TableGrid` |
-| Salmane | Tables, écran cuisine et rapport : `Navbar`, `Loader` ,`KitchenScreen`, `DailyReport`, `ErrorMessage` |
+| ![home.png](docs/screenshots/home.png) | ![tables.png](docs/screenshots/tables.png) |
+
+| `order-bill.png` | `kitchen.png` |
+|---|---|
+| ![order-bill.png](docs/screenshots/order-bill.png) | ![kitchen.png](docs/screenshots/kitchen.png) |
+
+| `daily-report.png` |
+|---|
+| ![daily-report.png](docs/screenshots/daily-report.png) |
+
+## Équipe et contributions
+
+Voici un aperçu des principales contributions de chaque membre au projet. Certaines tâches ont été réalisées en collaboration.
+
+| Membre | Contributions principales |
+|---|---|
+| **Haitam** | Configuration de l'API (`axios.js`), mise en place de l'application et de Redux (`App.jsx`, `main.jsx`, `store.js`), `HomePage.jsx`, `NotFoundPage.jsx` et le cycle de vie des commandes (`OrdersPage.jsx`, `OrderBuilder.jsx`, `OrderLine.jsx`, `OrderDetailPage.jsx`, `orderSlice.js`, `BillModal.jsx`). |
+| **Alae** | Réalisation du CRUD des plats (`MenuManager.jsx`, `DishForm.jsx`, `DishCard.jsx`, `dishesSlice.js`) et du module de tables (`TableGrid.jsx`, `tablesSlice.js`), avec leur intégration dans `App.jsx` et `store.js`. |
+| **Salmane** | `KitchenPage.jsx`, `KitchenScreen.jsx`, `ReportsPage.jsx`, `DailyReport.jsx`, le hook personnalisé `usePolling.js`, les composants partagés `Navbar.jsx`, `Loader.jsx` et `ErrorMessage.jsx`, l'utilitaire `date.js` ainsi que les styles CSS Modules de l'application. |
 
 ## Fonctionnalités
 
-- **Commandes** : créer, consulter, modifier et annuler une commande
-- **Addition** : calcul automatique du total, clôture de la commande et libération de la table
-- **Carte** : CRUD des plats avec image, catégorie et disponibilité
-- **Tables** : ajout, suppression (avec confirmation) et changement d'état (libre / occupée)
-- **Accueil** : tableau de bord (commandes ouvertes, tables libres, recette du jour)
-- **Cuisine** : suivi des commandes en préparation
-- **Rapport** : recette de la journée et plats les plus vendus
-- Page 404 et interface responsive
+- **`MenuManager.jsx`**, **`DishForm.jsx`**, **`DishCard.jsx`** : consulter, ajouter, modifier et supprimer des plats, filtrer par catégorie et gérer leur disponibilité.
+- **`dishesSlice.js`** : définir les catégories prédéfinies — `entrées`, `plats`, `desserts` et `boissons` — utilisées dans le champ `categorie`. L'API ne contient pas de ressource `categories` séparée.
+- **`TableGrid.jsx`** et **`tablesSlice.js`** : ajouter et supprimer des tables, et basculer leur état entre `libre` et `occupee`.
+- **`OrderBuilder.jsx`**, **`OrderDetailPage.jsx`**, **`OrderLine.jsx`** et **`orderSlice.js`** : créer une commande par table, choisir les plats et quantités, ajouter des remarques, recalculer le total, consulter et modifier une commande.
+- **`OrderDetailPage.jsx`** et **`orderSlice.js`** : annuler une commande ouverte, la supprimer et libérer sa table.
+- **`BillModal.jsx`** et **`OrderDetailPage.jsx`** : afficher les lignes et le total, clôturer une commande et libérer la table, puis imprimer le ticket.
+- **`KitchenPage.jsx`** et **`KitchenScreen.jsx`** : suivre les commandes en préparation et les marquer comme prêtes. La file se rafraîchit automatiquement toutes les cinq secondes.
+- **`HomePage.jsx`** : consulter le nombre de commandes ouvertes, les tables libres et la recette du jour.
+- **`ReportsPage.jsx`** et **`DailyReport.jsx`** : choisir une date et voir la recette, les commandes clôturées et les plats les plus vendus.
+- **`App.module.css`** et **`BillModal.jsx`** : adapter l'interface aux tablettes et imprimer le ticket.
+- **`App.jsx`** et **`NotFoundPage.jsx`** : configurer React Router et la page 404.
 
 ## Technologies
 
-- React (Vite)
-- Redux Toolkit et react-redux
+- React et Vite
+- Redux Toolkit et React Redux
 - React Router (`react-router-dom`)
-- Axios
-- json-server (API simulée)
-- CSS (`src/style.css`)
+- Axios (instance partagée configurée dans `src/api/axios.js`)
+- JSON Server pour l'API REST simulée
+- CSS Modules et feuille de style globale
 
-## Installation
+## Prérequis
 
-### 1. Cloner le projet
+- Node.js et npm
+
+## Installation et lancement
+
+1. Cloner le dépôt et installer les dépendances :
+
+   ```bash
+   git clone https://github.com/Haitamlfakir/RestoGo.git
+   cd RestoGo
+   npm install
+   ```
+
+2. Dans un premier terminal, lancer l'API simulée :
+
+   ```bash
+   npx json-server --watch db.json --port 3001
+   ```
+
+   L'API est disponible à l'adresse `http://localhost:3001`.
+
+3. Dans un second terminal, lancer l'application :
+
+   ```bash
+   npm run dev
+   ```
+
+   Vite affiche l'adresse locale de l'application, généralement `http://localhost:5173`.
+
+`json-server` est déjà déclaré dans les dépendances du projet. Aucune installation séparée n'est nécessaire.
+
+### Commandes utiles
 
 ```bash
-git clone <url-du-depot>
-cd restogo
+npm run build   # créer le build de production
+npm run lint    # lancer ESLint
 ```
 
-### 2. Installer les dépendances
+## Routes définies dans `App.jsx`
 
-```bash
-npm install
-```
-
-Si json-server n'est pas installé :
-
-```bash
-npm install json-server@0.17.4
-```
-
-### 3. Lancer l'API (terminal 1)
-
-```bash
-npx json-server --watch db.json --port 3001
-```
-
-L'API est disponible sur `http://localhost:3001`.
-
-### 4. Lancer l'application (terminal 2)
-
-```bash
-npm run dev
-```
-
-L'application est disponible sur `http://localhost:5173`.
-
-## Pages
-
-| URL | Page |
+| URL | Fichier |
 |---|---|
-| `/` | Accueil (tableau de bord) |
-| `/orders` | Commandes ouvertes |
-| `/orders/new` | Nouvelle commande |
-| `/orders/:id` | Détail d'une commande et addition |
-| `/orders/:id/edit` | Modifier une commande |
-| `/tables` | Gestion des tables |
-| `/menu` | Gestion de la carte |
-| `/kitchen` | Écran cuisine |
-| `/report` | Rapport du jour |
-| `*` | Page 404 |
+| `/` | `HomePage.jsx` |
+| `/orders` | `OrdersPage.jsx` |
+| `/orders/new` | `OrderBuilder.jsx` |
+| `/orders/:id` | `OrderDetailPage.jsx` |
+| `/orders/:id/edit` | `OrderBuilder.jsx` |
+| `/tables` | `TableGrid.jsx` |
+| `/menu` | `MenuManager.jsx` |
+| `/kitchen` | `KitchenPage.jsx` et `KitchenScreen.jsx` |
+| `/reports` | `ReportsPage.jsx` et `DailyReport.jsx` |
+| Toute autre URL | `NotFoundPage.jsx` |
 
-## Ressources de l'API (`db.json`)
+## API et données de test
 
-| Ressource | Champs |
+Les données de démonstration sont dans `db.json`. Les trois ressources contiennent au moins dix enregistrements chacune : 19 plats, 10 tables et 12 commandes.
+
+| Ressource | Champs principaux |
 |---|---|
 | `dishes` | `id`, `nom`, `categorie`, `prix`, `disponible`, `image` |
 | `tables` | `id`, `numero`, `places`, `etat` |
-| `orders` | `id`, `tableId`, `lignes[{dishId, qte, remarque}]`, `statut`, `total`, `date`, `dateCloture` |
+| `orders` | `id`, `tableId`, `lignes` (`dishId`, `qte`, `remarque`), `statut`, `total`, `date`, `dateCloture` |
 
-### Valeurs convenues
+Valeurs utilisées par l'application :
 
 - Catégories : `entrées`, `plats`, `desserts`, `boissons`
-- État d'une table (`etat`) : `libre` ou `occupee` (sans accent)
-- Statut d'une commande (`statut`) : `en cours`, `pret` ou `cloturee`
+- État d'une table : `libre` ou `occupee`
+- Statut d'une commande : `en cours`, `prete` ou `cloturee`
 
-Une commande payée est conservée avec le statut `cloturee` et la date `dateCloture`, pour calculer la recette et les plats les plus vendus.
+Une annulation supprime la commande. Une clôture conserve la commande avec le statut `cloturee` et sa date de clôture pour alimenter le rapport.
 
 ## Structure du projet
 
-```
-src/
-├── api/axios.js              Instance Axios (baseURL)
-├── app/store.js              configureStore
-├── features/
-│   ├── orders/               ordersSlice, OrderBuilder, OrderLine
-│   ├── dishes/               dishesSlice, MenuManager, DishCard, DishForm
-│   └── tables/               tablesSlice, TableGrid
-├── components/               Navbar, BillModal
-├── pages/                    HomePage, OrdersPage, OrderDetailPage, NotFoundPage
-├── App.jsx                   Routes
-├── main.jsx                  Provider Redux et BrowserRouter
-└── style.css                 Styles
-public/images/                Images des plats
+```text
+RestoGo/
+├── db.json
+├── docs/
+│   └── screenshots/
+│       ├── home.png
+│       ├── tables.png
+│       ├── order-bill.png
+│       ├── kitchen.png
+│       └── daily-report.png
+├── public/
+│   └── images/
+└── src/
+    ├── api/
+    │   └── axios.js
+    ├── app/
+    │   └── store.js
+    ├── components/
+    │   ├── BillModal.jsx
+    │   ├── ErrorMessage.jsx
+    │   ├── Loader.jsx
+    │   └── Navbar.jsx
+    ├── features/
+    │   ├── dishes/
+    │   │   ├── DishCard.jsx
+    │   │   ├── DishForm.jsx
+    │   │   ├── MenuManager.jsx
+    │   │   └── dishesSlice.js
+    │   ├── kitchen/
+    │   │   └── KitchenScreen.jsx
+    │   ├── orders/
+    │   │   ├── OrderBuilder.jsx
+    │   │   ├── OrderLine.jsx
+    │   │   └── orderSlice.js
+    │   ├── reports/
+    │   │   └── DailyReport.jsx
+    │   └── tables/
+    │       ├── TableGrid.jsx
+    │       └── tablesSlice.js
+    ├── hooks/
+    │   └── usePolling.js
+    ├── pages/
+    │   ├── HomePage.jsx
+    │   ├── KitchenPage.jsx
+    │   ├── NotFoundPage.jsx
+    │   ├── OrderDetailPage.jsx
+    │   ├── OrdersPage.jsx
+    │   └── ReportsPage.jsx
+    ├── styles/
+    │   └── Shared.module.css
+    ├── utils/
+    │   └── date.js
+    ├── App.jsx
+    ├── App.module.css
+    ├── index.css
+    └── main.jsx
 ```
 
-## Concepts React utilisés
+## Concepts React mis en pratique
 
-- Composants, props, rendu conditionnel, listes avec `key`
-- Hooks : `useState`, `useEffect`, `useReducer` (construction de la commande), `useMemo` (total)
-- React Router : routes, paramètres d'URL, navigation programmatique, page 404
+- Composants réutilisables, props, listes avec `key` et rendu conditionnel
+- Hooks : `useState`, `useEffect`, `useReducer`, `useMemo` et le hook personnalisé `usePolling`
+- React Router : routes, paramètres d'URL, navigation et page 404
 - Formulaires contrôlés avec validation
-- Axios : instance unique, requêtes GET / POST / PATCH / DELETE, gestion des erreurs
-- Redux Toolkit : `configureStore`, `createSlice`, `createAsyncThunk`, `useSelector`, `useDispatch`
+- Axios : requêtes `GET`, `POST`, `PATCH` et `DELETE`, avec états de chargement et erreurs
+- Redux Toolkit : `configureStore`, `createSlice`, `createAsyncThunk`, `useSelector` et `useDispatch`
 
 ## Images des plats
 
-Placez les images dans `public/images/` et renseignez le champ `image` du plat, par exemple `/images/tajine-poulet.jpg`.
-
-## Pistes d'amélioration
-
-- Mode tablette pour les serveurs
-- Impression du ticket
-- Rafraîchissement automatique de l'écran cuisine avec `setInterval`
+Les images des plats sont stockées dans `public/images/`. Le champ `image` de `db.json` utilise leur chemin public, par exemple `/images/tajine-poulet.jpg`.
