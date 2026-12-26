@@ -56,7 +56,7 @@ function BillModal({order, onClose}) {
                 >
                     Print ticket
                 </button>
-                <button onClick={handlePay}>Pay and close</button>
+                <button onClick={handlePay} disabled={order.statut !== "prete"}>Pay and close</button>
                 <button onClick={onClose}>Cancel</button>
             </div>
             {message && <p className={shared.error}>{message}</p>}
