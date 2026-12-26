@@ -55,6 +55,27 @@
   color: var(--color-ink);
 }
 
+.deletePrompt {
+  flex: 1 0 100%;
+  color: var(--color-ink);
+  font-size: 13px;
+  font-weight: 650;
+}
+
+.deleteDivider {
+  flex: 1 0 100%;
+  width: 100%;
+  margin: 4px 0 2px;
+  border: 0;
+  border-top: 1px solid var(--color-border);
+}
+
+.tableActions .confirmDelete {
+  border-color: #a93c32;
+  background: #a93c32;
+  color: white;
+}
+
 .tableForm {
   display: flex;
   flex-wrap: wrap;

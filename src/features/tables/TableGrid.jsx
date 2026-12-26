@@ -1,12 +1,7 @@
 import { useEffect, useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
 
-import {
-  fetchTables,
-  addTable,
-  updateTable,
-  deleteTable,
-} from "./tablesSlice";
+import { fetchTables, addTable, updateTable, deleteTable } from "./tablesSlice";
 import styles from "./TableGrid.module.css";
 import shared from "../../styles/Shared.module.css";
 
@@ -21,6 +16,7 @@ function TableGrid() {
   const [numero, setNumero] = useState("");
   const [places, setPlaces] = useState("");
   const [actionError, setActionError] = useState("");
+  const [pendingDeleteId, setPendingDeleteId] = useState(null);
   useEffect(() => {
     dispatch(fetchTables());
   }, [dispatch]);
@@ -38,23 +34,21 @@ function TableGrid() {
   };
 
   function toggleEtat(table) {
-    const newEtat =
-      table.etat === "libre" ? "occupee" : "libre";
+    const newEtat = table.etat === "libre" ? "occupee" : "libre";
 
     dispatch(
       updateTable({
         ...table,
         etat: newEtat,
-      })
+      }),
     );
   }
 
   function removeTable(id) {
-    if (window.confirm("Are you sure you want to delete this table?")) {
-      dispatch(deleteTable(id));
-    }
+    dispatch(deleteTable(id));
+    setPendingDeleteId(null);
   }
-async function handleAddTable(e) {
+  async function handleAddTable(e) {
     e.preventDefault();
     setActionError("");
 
@@ -63,11 +57,11 @@ async function handleAddTable(e) {
         addTable({
           numero: Number(numero),
           places: Number(places),
-          etat: "libre"
-        })
+          etat: "libre",
+        }),
       ).unwrap();
 
-       dispatch(fetchTables());
+      dispatch(fetchTables());
 
       setNumero("");
       setPlaces("");
@@ -77,13 +71,10 @@ async function handleAddTable(e) {
     }
   }
   return (
-     <div>
+    <div>
       <h2>Table management</h2>
 
-      <button
-        type="button"
-        onClick={() => setShowForm(!showForm)}
-      >
+      <button type="button" onClick={() => setShowForm(!showForm)}>
         + Add a table
       </button>
 
@@ -111,10 +102,7 @@ async function handleAddTable(e) {
 
           <button type="submit">Add table</button>
 
-          <button
-            type="button"
-            onClick={() => setShowForm(false)}
-          >
+          <button type="button" onClick={() => setShowForm(false)}>
             Cancel
           </button>
         </form>
@@ -125,46 +113,58 @@ async function handleAddTable(e) {
       {error && <p className={shared.error}>Error: {error}</p>}
       {actionError && <p className={shared.error}>{actionError}</p>}
 
-      {status === "succeeded" && tables.length === 0 && (
-        <p>No tables yet.</p>
-      )}
-       <div className={styles.tableGrid}>
-      {tables.map((table) => (
-        <div
-          key={table.id}
-          className={`${styles.tableCard} ${styles[etatClasses[table.etat] || "available"]}`}
-        >
-          <h3>Table {table.numero || table.id}</h3>
+      {status === "succeeded" && tables.length === 0 && <p>No tables yet.</p>}
+      <div className={styles.tableGrid}>
+        {tables.map((table) => (
+          <div
+            key={table.id}
+            className={`${styles.tableCard} ${styles[etatClasses[table.etat] || "available"]}`}
+          >
+            <h3>Table {table.numero || table.id}</h3>
 
-          <p>
-            Seats: {table.places || table.capacity || 0}
-          </p>
+            <p>Seats: {table.places || table.capacity || 0}</p>
 
-          <span>
-            {etatLabels[table.etat] || "Available"}
-          </span>
+            <span>{etatLabels[table.etat] || "Available"}</span>
 
-          <div className={styles.tableActions}>
-            <button
-              type="button"
-              onClick={() => toggleEtat(table)}
-            >
-              {table.etat === "libre" ? "Occupy" : "Free"}
-            </button>
+            <div className={styles.tableActions}>
+              <button type="button" onClick={() => toggleEtat(table)}>
+                {table.etat === "libre" ? "Occupy" : "Free"}
+              </button>
 
-            <button
-              type="button"
-              onClick={() => removeTable(table.id)}
-            >
-              Delete
-            </button>
+              {pendingDeleteId === table.id ? (
+                <>
+                  <hr className={styles.deleteDivider} />
+                  <span className={styles.deletePrompt}>
+                    Delete this table?
+                  </span>
+                  <button
+                    type="button"
+                    className={styles.confirmDelete}
+                    onClick={() => removeTable(table.id)}
+                  >
+                    Confirm
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setPendingDeleteId(null)}
+                  >
+                    Cancel
+                  </button>
+                </>
+              ) : (
+                <button
+                  type="button"
+                  onClick={() => setPendingDeleteId(table.id)}
+                >
+                  Delete
+                </button>
+              )}
+            </div>
           </div>
-        </div>
-      ))}
-    </div>
+        ))}
+      </div>
     </div>
   );
 }
-
 
 export default TableGrid;
